@@ -1,0 +1,5 @@
+# Competition data and large artifacts: never commit (rules B.4.b, no redistribution)
+*.zip
+data/
+*.kmb
+*.npz

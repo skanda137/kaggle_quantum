@@ -1,0 +1,60 @@
+# Results ledger
+
+## First-seen hashes
+
+| file | source | sha256 |
+|---|---|---|
+| submission.zip (v51, already submitted; Kaggle public 33.25737) | repo folder | 6a1e378ad750163cfb30580337673cf577c8e6b32ff979aa0a48d13407c171a7 |
+| v51 dqi.kmb | submission.zip | b183c793b6b7c7a2a246b7756958cbdad943abc3350dcf0ff61c8857bb441e3d |
+| v51 invsqrt.kmb | submission.zip | 6b59214530108d8c49c648f96c53b963d9b8477f8813db1edcf478bf45f6cf03 |
+| competition data zip | Kaggle (browser) | 908ed2e587ca4ed500ddac7b6da4b473af3c8779c983d5022de620b357791a30 |
+| kickmix/kickmix.so (`__version__` 0.1) | competition data | c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e |
+| verifiers/dqi/verify_submission_dqi.py | competition data | f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65 |
+
+## DQI salt survey
+
+Official verifier, unmodified, default 102,400 shots, `--format kmb --max-workers 1`, run with no network and an empty env.
+Salts `survey-01`..`survey-10`, the same for every file (paired). Failures = value + phase errors.
+Score = R(eps+) * Q^2 * T (dqi task cost). GM column left blank: the overall-score formula has not been confirmed on this machine.
+
+| label | dqi sha | salt | failures (val+phase) | mean Toffolis T | dqi score | eps+ | R | GM | minutes | note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v51 | b183c793 | survey-01 | 0+0 | 316121.582 | 305032345851.64 | 8.661e-04 | 1.19126 | | 3 | canonical=yes |
+| v51 | b183c793 | survey-02 | 1+0 | 316121.673 | 306433338317.16 | 9.104e-04 | 1.19673 | | 3 | canonical=yes |
+| v51 | b183c793 | survey-03 | 0+0 | 316120.247 | 305031057390.03 | 8.661e-04 | 1.19126 | | 2 | canonical=yes |
+| v51 | b183c793 | survey-04 | 1+0 | 316120.353 | 306432059178.89 | 9.104e-04 | 1.19673 | | 2 | canonical=yes |
+| v51 | b183c793 | survey-05 | 0+0 | 316118.403 | 305029278015.44 | 8.661e-04 | 1.19126 | | 2 | canonical=yes |
+| v51 | b183c793 | survey-06 | 1+0 | 316120.607 | 306432304972.23 | 9.104e-04 | 1.19673 | | 2 | canonical=yes |
+| v51 | b183c793 | survey-07 | 0+0 | 316119.668 | 305030498489.70 | 8.661e-04 | 1.19126 | | 7 | canonical=yes |
+| v51 | b183c793 | survey-08 | 0+0 | 316122.826 | 305033546245.38 | 8.661e-04 | 1.19126 | | 7 | canonical=yes |
+| v51 | b183c793 | survey-09 | 0+0 | 316120.869 | 305031657205.26 | 8.661e-04 | 1.19126 | | 7 | canonical=yes |
+| v51 | b183c793 | survey-10 | 0+0 | 316120.920 | 305031707138.03 | 8.661e-04 | 1.19126 | | 3 | canonical=yes |
+
+v51 summary: 3 failures in 10 salts (0.30 per draw); 3 in 13 including the old machine's 3 clean salts.
+
+## DQI failure patterns (harness `own/dqi/failure_patterns.py`)
+
+Imports the official verifier unchanged and replays its seeds, keeping per-shot results. Run with no network and an empty env.
+Gate: reproduces the survey's counts exactly (1 on survey-02/04/06, 0 on the other 7): PASS.
+
+| file | salt | batch/shot | kind | error weight | bad syndrome bits | syndrome regs hit | dirty ancillas |
+|---|---|---|---|---|---|---|---|
+| v51 b183c793 | survey-02 | 291/6 | value | 32 | 417/840 | all 70 | 0 |
+| v51 b183c793 | survey-04 | 397/114 | value | 32 | 416/840 | all 70 | 0 |
+| v51 b183c793 | survey-06 | 343/193 | value | 33 | 406/840 | all 70 | 0 |
+
+Signature: the decoder completes and cleans every ancilla, but uncomputes a wrong error word, so the syndrome register comes back scrambled.
+The failing weights are the modal ones (P(w=32)=18.4%, P(w=33)=15.4%, mean 31.05, max 35), so this is not high-weight-only.
+Rate: 3 / 1,024,000 shots.
+
+### Seed-swap test (`own/dqi/seed_swap.py`)
+
+Each failing shot's batch was rebuilt from identical inputs (the verifier's own `sample_shots`, original rng seed) and simulated under the original simulator seed plus 20 alternative simulator seeds.
+
+| failing shot | original seed | alt seeds failing | other shots failing in batch |
+|---|---|---|---|
+| survey-02 b291 s6 | FAIL | 20/20 | none in 21 runs |
+| survey-04 b397 s114 | FAIL | 20/20 | none in 21 runs |
+| survey-06 b343 s193 | FAIL | 20/20 | none in 21 runs |
+
+Verdict: deterministic. The failure is a function of the input syndrome, not of the HMR/R randomness, so it is a decoder edge case and potentially fixable.
