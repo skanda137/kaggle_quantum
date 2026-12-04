@@ -41,5 +41,5 @@ Written so the work survives a machine switch (the Windows/WSL setup was lost on
 4. Credits: CREDITS.md has the fork's summary; check against ozertuu V106 page before any public post.
 
 ## Updates
-- 2026-12-05: final-submission deadline 2027-01-20 (from the user; year assumed). Team-merger date and the final-selection rule are still to be read from the Timeline page.
+- 2026-12-05: final-submission deadline 2027-01-20 (confirmed by the user). Team is complete: no merger. The final-selection rule (best of the two selected?) is still to be read from the Rules page.
 - 2026-12-05: invsqrt width (36 is the peak, 174 busy stretches) and error margin (minimax-flat, nothing left) checked and closed; see results.md.
