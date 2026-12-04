@@ -120,6 +120,22 @@ Pin check (`pins_33_62344.json`): 18/18 members match size, CRC and sha256; 0 ex
 | label | dqi sha | salt | failures (val+phase) | mean Toffolis T | dqi score | eps+ | R | GM | minutes | note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | o3362 | 3fb3bafb | survey-01 | 1+0 | 316116.280 | 306428110572.54 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-02 | 1+0 | 316110.615 | 306422619682.80 | 9.104e-04 | 1.19673 | | 5 | canonical=yes |
+| o3362 | 3fb3bafb | survey-03 | 1+0 | 316111.410 | 306423390043.52 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-04 | 1+0 | 316112.846 | 306424782531.66 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-05 | 1+0 | 316112.506 | 306424452137.70 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-06 | 0+0 | 316111.647 | 305022758984.82 | 8.661e-04 | 1.19126 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-07 | 2+0 | 316114.598 | 307618806123.13 | 9.488e-04 | 1.20139 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-08 | 1+0 | 316114.458 | 306426344230.51 | 9.104e-04 | 1.19673 | | 5 | canonical=yes |
+| o3362 | 3fb3bafb | survey-09 | 0+0 | 316113.783 | 305024820193.60 | 8.661e-04 | 1.19126 | | 5 | canonical=yes |
+| o3362 | 3fb3bafb | survey-10 | 0+0 | 316112.821 | 305023892022.55 | 8.661e-04 | 1.19126 | | 4 | canonical=yes |
+
+Kaggle public score for this set (user's own submission, 2026-12-04 17:44 local): 33.62344, exactly the parent's. The submitted zip is the repack notebook's output (sha256 9654da5b…). The parent's own zip hash is not known, so "same bytes as the parent" is likely (same size, same 18 member hashes, same score) but not proven. Whether Kaggle's draw is seeded per zip or per member stays open. The public draw had 0 dqi failures.
+
+o3362 summary: 8 failures in 10 salts (0.80 per draw; per salt 1,1,1,1,1,0,2,1,0,0), all value errors, 0 phase. 3/10 salts clean, 6 with 1 failure, 1 with 2. canonical=yes on all 10.
+Against v51 (3 in 10): if both files had the same rate, P(8 or more of the 11 failures landing on this file) = 232/2048 = 0.11 (two-sided about 0.23). Not a significant difference, consistent with the identity test. Pooled: 11 failures in 20 draws = 0.55 per draw.
+GM by failure count (chem 13.736 and invsqrt 34.541 from survey-01, dqi T about 316,112): 0 failures 33.629, 1 failure 33.578, 2 failures 33.535. Expected GM at 0.55 failures per draw (Poisson): 33.603.
+The rate stays below the advisor's "about 1 per draw" alarm level.
 
 ### One salt on all three tasks (salt `survey-01`, official verifiers unmodified, no network, empty env)
 
@@ -160,12 +176,6 @@ Verdict: same signature as all 3 v51 failures (value error at a modal weight, de
 
 Verdict: 4/4 failing inputs fail on both circuits, and all other 1,020 shots in those batches pass on both. The two dqi files behave as the same decoder logic in a different serialization. Expect the same per-shot failure rate.
 Note on pairing: the verifier seeds shots from each file's own sha + salt, so the same salt name gives different shots for different files. Survey rows compare failure rates, not shots; this table is the only shot-for-shot comparison.
-| o3362 | 3fb3bafb | survey-02 | 1+0 | 316110.615 | 306422619682.80 | 9.104e-04 | 1.19673 | | 5 | canonical=yes |
-| o3362 | 3fb3bafb | survey-03 | 1+0 | 316111.410 | 306423390043.52 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
-| o3362 | 3fb3bafb | survey-04 | 1+0 | 316112.846 | 306424782531.66 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
-| o3362 | 3fb3bafb | survey-05 | 1+0 | 316112.506 | 306424452137.70 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
-| o3362 | 3fb3bafb | survey-06 | 0+0 | 316111.647 | 305022758984.82 | 8.661e-04 | 1.19126 | | 4 | canonical=yes |
-| o3362 | 3fb3bafb | survey-07 | 2+0 | 316114.598 | 307618806123.13 | 9.488e-04 | 1.20139 | | 4 | canonical=yes |
 
 ### Chemistry resource breakdown: 33.62 set vs v51 (chemistry verifier's `resources` dict)
 
@@ -197,5 +207,18 @@ Attribution: the whole -78 is the ensemble rank C going from 46 to 45 (inner -76
 Sensitivity of outer + inner from the official model (R=9): about -80 per C step (C 45 to 44: 4,472 to 4,391), about -2 per B step below 128 (B=128 jumps by +415, so B=127 is at a QROAM edge), about -400 per R step (R 9 to 8 at C=45: 4,472 to 4,074).
 At GM 33.6, one chemistry Toffoli is about +0.00087 GM, so C=44 would be about +0.07 GM and R=8 about +0.35 GM, if the reconstruction still met error_1, error_2 <= 20 mHa. Each step means a full refit of U/W at the new shape, not a small perturbation. The kozykappa fork reports (not checked here) that C=44 and C=43 break the 20 mHa limit.
 Per the plan's step 3 (perturb only a free continuous knob): there is none for state prep, so no perturbation test was run.
-| o3362 | 3fb3bafb | survey-08 | 1+0 | 316114.458 | 306426344230.51 | 9.104e-04 | 1.19673 | | 5 | canonical=yes |
-| o3362 | 3fb3bafb | survey-09 | 0+0 | 316113.783 | 305024820193.60 | 8.661e-04 | 1.19126 | | 5 | canonical=yes |
+
+### C=44 go/no-go: drop one ensemble term without refitting (2026-12-05)
+
+Pre-registered rule (advisor): drop the least important of the 45 terms, no refit; if error_1 and error_2 are both far above 20 mHa (over about 100 mHa), stop.
+Method (`own/chem/drop_scan.py`): official `dfthcsos.verify.load_inputs` + `evaluate_words`, imported unchanged, on the npz's own angle_words; dropping term c removes column c of `W` (R,B,C) and `H2_I` (R,C). All 45 choices of c were scanned; "least important" = the c with the smallest max(error_1, error_2).
+Control (no drop, C=45): error_1 = error_2 = 20.000000 mHa, lambda_eff 46.861528, matching the verifier's run on the saved file.
+
+| drop | error_1 (mHa) | error_2 (mHa) | lambda_eff |
+|---|---|---|---|
+| best: c=13 | 1,343.1 | 343.7 | 104.69 |
+| smallest error_2: c=1 | 1,357.5 | 304.2 | 102.36 |
+| range over all 45 | 1,343 to 5,107 | 304 to 776 | 92.7 to 170.2 |
+
+Confirmation: the full official chemistry verifier on the saved c=13 file (same 15 loaders) returns FAIL, "error_1 = 1343.1409 mHa > 20 mHa; error_2 = 343.7111 mHa > 20 mHa".
+Verdict: NO-GO. Every single-term drop is 15x to 250x over the limit before refitting. Stopped here per the rule; no refit was attempted. This agrees with the kozykappa fork's claim that C=44 breaks the 20 mHa limit, although our test (drop without refit) is weaker than theirs.
