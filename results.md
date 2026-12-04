@@ -10,6 +10,26 @@
 | competition data zip | Kaggle (browser) | 908ed2e587ca4ed500ddac7b6da4b473af3c8779c983d5022de620b357791a30 |
 | kickmix/kickmix.so (`__version__` 0.1) | competition data | c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e |
 | verifiers/dqi/verify_submission_dqi.py | competition data | f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65 |
+| Downloads/submission.zip (user: the 33.257 submission) | Kaggle (browser), 2026-12-04 | 6a1e378a… (byte-identical to v51) |
+| Downloads/submission (1).zip (user: Kaggle public 33.1439) | Kaggle (browser), 2026-12-04 | f3068457f57764f85826d11302700a5e972a9d70cd4b60aab67810db2baebb6d |
+| its dqi.kmb (617,641,621 bytes) | submission (1).zip | 4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52 |
+| its invsqrt.kmb (523,327 bytes) | submission (1).zip | bb676b95f94c923cc5482f6cd8d457ab5ff3e8180c8f7cfd2c9678335d0ba56b |
+| its dfthcsos/submission.npz (1,864,916 bytes) | submission (1).zip | fd02c7f730b024a157cc8196a9b6345f9dc55a33c4ee9032d9d5777b3298c733 |
+
+Neither download matches `pins_33_62344.json` (dqi.kmb there is 1,014,609,960 bytes, sha 3fb3bafb…).
+
+## Leaderboard formula and per-task ratios (2026-12-04)
+
+Leaderboard score = geometric mean over the 3 tasks of (official baseline cost / submission cost). Confirmed by scoring the `sample_submission` baselines with the official verifiers.
+
+| task | baseline cost | v51 cost | ratio |
+|---|---|---|---|
+| chemistry (dfthcsos) | 3,355,599,588 | 249,131,641 (lambda_eff 46.91, T 13,112, Q 405) | 13.47 |
+| dqi | 24,439,463,583,673 (Q 1,893, T 5,725,108) | 305,032,345,852 (Q 900, T 316,122) | 80.12 |
+| invsqrt | 2,077,880 (paper: Q 260, C 7,988) | 60,566 (noted maoxin cost; v51's own invsqrt not yet scored here) | 34.29 |
+
+GM = 33.32 (Kaggle public for v51: 33.257). To reach 35.27 the product of ratios must grow by 1.185x (for example, one task -16%, or every task -5.5%).
+v51 chemistry: error_1 and error_2 both at the 20 mHa cap, and E_gap at the 3.914898 floor, so lambda_eff is saturated. The headroom is in T_total and Q_total.
 
 ## DQI salt survey
 
@@ -89,3 +109,59 @@ Result (`own/dqi/eea_scan.py`, 1,024,000 shots). Sanity check: final BM length =
 
 The 3 failing shots have fully regular EEA traces (max jump 1, S_69 and S_68 nonzero, nonzero XOR of error values).
 All 7,583 shots with irregular EEA rounds passed in the survey. Conclusion: v51's failures are not an EEA degeneracy. The cause is in Chien/Forney or in a variant-specific rewrite. Per the pre-registration rule, no post-hoc feature search was done.
+
+## 33.62344 set (ozertuu V106 via repack notebook): UNVERIFIED until surveyed
+
+Source: Downloads/`submission (2).zip`, 151,341,059 bytes, sha256 9654da5bdfbd885c0e3f1c941094978d4e29a02df697899f792c91b3aa7b0364 (matches the pin).
+Pin check (`pins_33_62344.json`): 18/18 members match size, CRC and sha256; 0 extra, 0 missing. Staged at `~/qcc/dataset_raw/ozertuu_33_62344/`.
+
+### DQI salt survey (same setup as v51)
+
+| label | dqi sha | salt | failures (val+phase) | mean Toffolis T | dqi score | eps+ | R | GM | minutes | note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| o3362 | 3fb3bafb | survey-01 | 1+0 | 316116.280 | 306428110572.54 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+
+### One salt on all three tasks (salt `survey-01`, official verifiers unmodified, no network, empty env)
+
+| task | status | Q | T / C | cost | baseline cost | ratio | vs v16 reference cost |
+|---|---|---|---|---|---|---|---|
+| chemistry | PASS | 405 | T 12,872 (v51: 13,112); lambda_eff 46.862 | 244,296,643 | 3,355,599,588 | 13.736 | -1.90% vs 249,036,492 |
+| invsqrt | PASS | 36 | Toffoli-equivalent 1,670.2 | 60,127.75 | 2,077,880 (paper) | 34.541 | -0.72% vs 60,566.49 |
+| dqi | PASS, 1+0 failures | 900 | mean Toffolis 316,116.28 | 306,428,110,573 | 24,439,463,583,673 | 79.756 | -0.001% vs 316,120 Toffolis |
+
+GM = 33.5725 with this salt's single dqi failure. With 0 failures (R 1.19126) the GM would be 33.6238, consistent with Kaggle's 33.62344.
+FLAG rule (any task more than 3% below the v16 references): no flags.
+Gate for the 10-salt survey (GM > 33.5 at 0 failures): not met on survey-01, which had 1 failure. Survey not started.
+invsqrt detail: 200,540,928 shots verified, worst error/tolerance 0.9988 at x=484 (close to the limit). Chemistry: error_1 and error_2 both at the 20 mHa cap, E_gap at the floor, the same as v51.
+
+### Same-signature test on the survey-01 failing shot (`own/dqi/failure_patterns.py`)
+
+Gate: harness count equals the verifier's (1 value + 0 phase): PASS. canonical_equals_file: true.
+
+| file | salt | batch/shot | kind | error weight | bad syndrome bits | syndrome regs hit | dirty ancillas |
+|---|---|---|---|---|---|---|---|
+| o3362 3fb3bafb | survey-01 | 209/17 | value | 32 | 416/840 | all 70 | 0 |
+
+Verdict: same signature as all 3 v51 failures (value error at a modal weight, decoder completes, ancillas clean, all 70 syndrome registers scrambled). This set's dqi circuit (Q 900, T 316,116) looks like it shares v51's decoder failure mode. Its gain over v51 comes from chemistry (-1.9%) and invsqrt (-0.7%), not dqi.
+
+### Identity test: same inputs through both dqi circuits (`own/dqi/identity_test.py`)
+
+`identity_test.py` is a copy of `seed_swap.py` with one change: the batch inputs and simulator seeds are derived from circuit A's canonical sha + salt (exactly as the verifier did for A), and circuit B is simulated on them.
+
+| inputs (A, salt, batch/shot) | circuit simulated | original sim seed | alt sim seeds failing | other shots in batch failing |
+|---|---|---|---|---|
+| control: v51, survey-02 291/6 | v51 b183c793 | FAIL | n/a | none |
+| control: v51, survey-04 397/114 | v51 b183c793 | FAIL | n/a | none |
+| control: v51, survey-06 343/193 | v51 b183c793 | FAIL | n/a | none |
+| v51, survey-02 291/6 | o3362 3fb3bafb | FAIL | 5/5 | none in 6 runs |
+| v51, survey-04 397/114 | o3362 3fb3bafb | FAIL | 5/5 | none in 6 runs |
+| v51, survey-06 343/193 | o3362 3fb3bafb | FAIL | 5/5 | none in 6 runs |
+| o3362, survey-01 209/17 | v51 b183c793 | FAIL | 5/5 | none in 6 runs |
+
+Verdict: 4/4 failing inputs fail on both circuits, and all other 1,020 shots in those batches pass on both. The two dqi files behave as the same decoder logic in a different serialization. Expect the same per-shot failure rate.
+Note on pairing: the verifier seeds shots from each file's own sha + salt, so the same salt name gives different shots for different files. Survey rows compare failure rates, not shots; this table is the only shot-for-shot comparison.
+| o3362 | 3fb3bafb | survey-02 | 1+0 | 316110.615 | 306422619682.80 | 9.104e-04 | 1.19673 | | 5 | canonical=yes |
+| o3362 | 3fb3bafb | survey-03 | 1+0 | 316111.410 | 306423390043.52 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-04 | 1+0 | 316112.846 | 306424782531.66 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-05 | 1+0 | 316112.506 | 306424452137.70 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-06 | 0+0 | 316111.647 | 305022758984.82 | 8.661e-04 | 1.19126 | | 4 | canonical=yes |
