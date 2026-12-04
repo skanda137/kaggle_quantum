@@ -165,3 +165,37 @@ Note on pairing: the verifier seeds shots from each file's own sha + salt, so th
 | o3362 | 3fb3bafb | survey-04 | 1+0 | 316112.846 | 306424782531.66 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
 | o3362 | 3fb3bafb | survey-05 | 1+0 | 316112.506 | 306424452137.70 | 9.104e-04 | 1.19673 | | 4 | canonical=yes |
 | o3362 | 3fb3bafb | survey-06 | 0+0 | 316111.647 | 305022758984.82 | 8.661e-04 | 1.19126 | | 4 | canonical=yes |
+| o3362 | 3fb3bafb | survey-07 | 2+0 | 316114.598 | 307618806123.13 | 9.488e-04 | 1.20139 | | 4 | canonical=yes |
+
+### Chemistry resource breakdown: 33.62 set vs v51 (chemistry verifier's `resources` dict)
+
+| item | v51 | 33.62 set | change |
+|---|---|---|---|
+| angles_toffoli_per_pass | 3,306 | 3,225 | -81 |
+| angles_toffoli (2 passes) | 6,612 | 6,450 | -162 |
+| outer_state_prep_toffoli | 337 | 335 | -2 |
+| inner_state_prep_toffoli | 4,213 | 4,137 | -76 |
+| givens_rotations_toffoli | 1,950 | 1,950 | 0 |
+| heuristic_toffoli (state prep total) | 6,500 | 6,422 | -78 |
+| toffoli (total) | 13,112 | 12,872 | -240 |
+| qubits | 405 | 405 | 0 |
+| lambda_eff | 46.9143 | 46.8615 | -0.11% |
+
+Total = 2 x angles per pass + heuristic: v51 2*3,306+6,500 = 13,112; 33.62 set 2*3,225+6,422 = 12,872. The fork's "3,225 per pass" matches angles_toffoli_per_pass. Of the -1.90% chemistry cost, about -1.8% comes from Toffolis (loaders -162, state prep -78) and about -0.1% from lambda_eff (weights).
+
+### Chemistry state-prep cost model: what drives the -78 (read-only)
+
+Source: `verifiers/dfthcsos/verify.py` `heuristic_costs()` and `scoreinfra/costs_prepare.py` `SpinFreeData_V1`.
+State-prep Toffolis are a pure function of integers: R, B, C = `W.shape` from submission.npz, N = 76 orbitals, chi = KEEP_BITS = 10 (fixed), beta = brot = 7. No continuous value in the npz (weights, amplitudes) enters this part. Weights affect only lambda_eff and the 20 mHa checks.
+
+| set | W shape (R, B, C) | outer | inner | givens | model total = verifier's heuristic_toffoli |
+|---|---|---|---|---|---|
+| v51 | (9, 127, 46) | 337 | 4,213 | 1,950 | 6,500 (matches) |
+| 33.62 set | (9, 127, 45) | 335 | 4,137 | 1,950 | 6,422 (matches) |
+
+Attribution: the whole -78 is the ensemble rank C going from 46 to 45 (inner -76, outer -2).
+Sensitivity of outer + inner from the official model (R=9): about -80 per C step (C 45 to 44: 4,472 to 4,391), about -2 per B step below 128 (B=128 jumps by +415, so B=127 is at a QROAM edge), about -400 per R step (R 9 to 8 at C=45: 4,472 to 4,074).
+At GM 33.6, one chemistry Toffoli is about +0.00087 GM, so C=44 would be about +0.07 GM and R=8 about +0.35 GM, if the reconstruction still met error_1, error_2 <= 20 mHa. Each step means a full refit of U/W at the new shape, not a small perturbation. The kozykappa fork reports (not checked here) that C=44 and C=43 break the 20 mHa limit.
+Per the plan's step 3 (perturb only a free continuous knob): there is none for state prep, so no perturbation test was run.
+| o3362 | 3fb3bafb | survey-08 | 1+0 | 316114.458 | 306426344230.51 | 9.104e-04 | 1.19673 | | 5 | canonical=yes |
+| o3362 | 3fb3bafb | survey-09 | 0+0 | 316113.783 | 305024820193.60 | 8.661e-04 | 1.19126 | | 5 | canonical=yes |
