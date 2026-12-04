@@ -251,3 +251,20 @@ Control: phases identical under both seeds for all x; worst |error|/tol = 0.9988
 | rotation charge if the margin were set by rank 1 / 1,000 / 10,000 | 235.84 / 228.76 / 225.80 Toffoli-eq |
 
 Verdict: no margin left to win. The worst margin is shared by at least 20 inputs to within 43 units, the signature of rotation angles that are already minimax-optimised (as the kozykappa fork's LP reports). Even an impossible fix of the worst 1,000 inputs would save only about 7 Toffoli-equivalents (+0.05 GM). Each doubling of the margin is worth 4.62 Toffoli-equivalents.
+
+## dqi swap feasibility on the 33.62 dqi (2026-12-05, scratch copy, no verifier run)
+
+Purpose: confirm before January that a second final with different dqi bytes (same circuit) can be made on this machine.
+Method (`own/dqi/swap_test.py`, layout in `own/dqi/kmb_layout.py`): the .kmb format was learned from tiny circuits. It stores one opcode byte per op, with qubit operands in separate per-arity streams (2-qubit ops in streams 5 and 6). The parser consumes the 1.01 GB file exactly, and every stream length matches the opcode counts (for example 41,187,478 two-qubit ops = both stream-5 and stream-6 lengths).
+Pair chosen: ops 103,675,520 and 103,675,521, `CX q229 q138` then `CX q130 q118`. Both are unconditional, outside any condition block, adjacent (nothing between) and on four distinct qubits, so they commute. It is the middle of 3,366,303 such pairs.
+
+| check | result |
+|---|---|
+| bytes differing from the original | 4 |
+| new sha256 | 568a1a595b104445b932daa9d4c5d247c190fc2f3cf7539d1f2549f85758b2ec (differs from 3fb3bafb...) |
+| kickmix reload of the swapped copy | OK: 900 qubits, 132,046,043 ops, 318,962 Toffoli-like ops (same as the header) |
+| reload-equal (re-saved bytes equal the file, the verifier's canonical check) | yes |
+| original dqi.kmb unchanged | yes (sha256 checked before and after) |
+| peak memory / wall time | 2.97 GiB / 15 s |
+
+Scratch folder deleted afterwards; nothing was submitted or committed except this note and the scripts. Not yet done (real build only, after a go-ahead): official dqi verifier on at least 3 salts, and the identity test showing the 4 known failing inputs still fail. Re-running the script with `--keep` reproduces the same file (same pair, sha 568a1a59...).
