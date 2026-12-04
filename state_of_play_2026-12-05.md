@@ -39,3 +39,7 @@ Written so the work survives a machine switch (the Windows/WSL setup was lost on
 2. Finals: this set (exact bytes) + optional dqi commuting-CX-swapped copy (needs official verifier check; worth about +0.01).
 3. Watcher: needs Kaggle token in WSL; flag any public set above 33.7 or any task cost down >3%.
 4. Credits: CREDITS.md has the fork's summary; check against ozertuu V106 page before any public post.
+
+## Updates
+- 2026-12-05: final-submission deadline 2027-01-20 (from the user; year assumed). Team-merger date and the final-selection rule are still to be read from the Timeline page.
+- 2026-12-05: invsqrt width (36 is the peak, 174 busy stretches) and error margin (minimax-flat, nothing left) checked and closed; see results.md.

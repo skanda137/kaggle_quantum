@@ -222,3 +222,32 @@ Control (no drop, C=45): error_1 = error_2 = 20.000000 mHa, lambda_eff 46.861528
 
 Confirmation: the full official chemistry verifier on the saved c=13 file (same 15 loaders) returns FAIL, "error_1 = 1343.1409 mHa > 20 mHa; error_2 = 343.7111 mHa > 20 mHa".
 Verdict: NO-GO. Every single-term drop is 15x to 250x over the limit before refitting. Stopped here per the rule; no refit was attempted. This agrees with the kozykappa fork's claim that C=44 breaks the 20 mHa limit, although our test (drop without refit) is weaker than theirs.
+
+## invsqrt 19ac00a3 (33.62 set): width and error-margin checks (2026-12-05, read-only)
+
+### Item 5: can the width drop from 36 to 35? (`own/invsqrt/liveness.py`)
+
+Method: copy-probes (CX from each of the 36 qubits into a fresh probe qubit) after every 20th depth-0 boundary (1,609 checkpoints), simulated with kickmix on 69,632 inputs (x = 1..32,768, an even spread of 32,768 up to max_x, and the top 1,024). A qubit is live at a checkpoint if it is 1 on at least one shot. Control: at the end x is restored and scratch is clean on every shot, so the probes changed nothing.
+All 36 qubits are referenced (no unused label). The x register (q0-q21) is also used as workspace.
+
+| result | value |
+|---|---|
+| max live qubits at a checkpoint | 36 of 36 |
+| checkpoints with all 36 live | 298 of 1,609 (18.5%); 41% have 35 or more |
+| separate all-live stretches | 174, spread from line 342 to line 33,411 (per tenth of the circuit: 3, 12, 42, 54, 61, 60, 31, 12, 19, 4) |
+
+Verdict: tight. A sample is enough to prove it: at those checkpoints every qubit holds data on some input, so no relabelling can reach 35. Freeing one qubit by recomputation would have to work in all 174 stretches within the break-even budget of about 47 Toffoli-equivalents in total (35 x C < 60,128), so it is not realistic for this design either.
+
+### Item 6: how much error margin is left? (`own/invsqrt/error_map.py`)
+
+Method: every x in [1, 3,133,452], simulated under two different measurement seeds; the official verifier's `reference_values`, `half_turns_to_units` and error arithmetic, imported unchanged.
+Control: phases identical under both seeds for all x; worst |error|/tol = 0.9988234119 at x=484 and min margin 58,803,256 units (2^-64 turn), both exactly as the official verifier reports.
+
+| quantity | value |
+|---|---|
+| x with |error|/tol above 0.5 / 0.9 / 0.99 / 0.999 | 105,212 / 112 / 3 / 0 |
+| smallest margins, ranks 1-20 | 58,803,256 to 58,803,299 units, at x spread from 484 to 2,934,197 |
+| margin at rank 50 / 100 / 1,000 / 10,000 | 68.3M / 89.2M / 170.2M / 265.2M units |
+| rotation charge if the margin were set by rank 1 / 1,000 / 10,000 | 235.84 / 228.76 / 225.80 Toffoli-eq |
+
+Verdict: no margin left to win. The worst margin is shared by at least 20 inputs to within 43 units, the signature of rotation angles that are already minimax-optimised (as the kozykappa fork's LP reports). Even an impossible fix of the worst 1,000 inputs would save only about 7 Toffoli-equivalents (+0.05 GM). Each doubling of the margin is worth 4.62 Toffoli-equivalents.
