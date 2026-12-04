@@ -58,3 +58,34 @@ Each failing shot's batch was rebuilt from identical inputs (the verifier's own 
 | survey-06 b343 s193 | FAIL | 20/20 | none in 21 runs |
 
 Verdict: deterministic. The failure is a function of the input syndrome, not of the HMR/R randomness, so it is a decoder edge case and potentially fixable.
+
+### Classical degeneracy scan: candidates pre-registered before running (2026-12-04)
+
+Basis: the reference decoder (`verifiers/dqi/dqi_reference_circuit.py`) runs the Proos-Zalka synchronized EEA on (x^70, S(x) = sum S_i x^i) with leading coefficient S_69, 222 fixed iterations, and per-iteration degree caps. Irregular EEA rounds (partial quotients of degree >= 2) are where a fixed-schedule or cap-tightened circuit can go wrong.
+The EEA's partial-quotient degrees equal the length jumps of Berlekamp-Massey run on the reversed sequence S_69, S_68, ..., S_0, so they are computed that way, vectorized over all shots.
+
+| id | condition (per shot) | rough prior rate |
+|---|---|---|
+| E1 | any partial quotient of degree >= 2 (BM jump >= 2) | ~w/q ~ 0.8% |
+| E2 | any partial quotient of degree >= 3 | ~w/q^2 ~ 2e-6 |
+| E3 | two or more partial quotients of degree >= 2 | ~3e-5 |
+| E4 | S_69 = 0 (initial shift path taken) | ~1/q ~ 2.4e-4 |
+| E5 | S_69 = S_68 = 0 | ~6e-8 |
+| E6 | leading coefficient of omega vanishes (deg omega < w-1), i.e. XOR of the error values = 0 | ~1/q ~ 2.4e-4 |
+
+Data: all 1,024,000 shots of survey-01..10 on v51, regenerated with the verifier's own `sample_shots` and seed derivation. Sanity check: the final BM length must equal the true error weight on every shot.
+Pass: a condition flags all 3 failing shots and at most a few others. Confirm out of sample on 3bfc0146 before believing it.
+
+Result (`own/dqi/eea_scan.py`, 1,024,000 shots). Sanity check: final BM length = true weight on all shots (0 mismatches).
+
+| id | shots flagged | failing shots flagged | verdict |
+|---|---|---|---|
+| E1 | 7,583 | 0/3 | rejected |
+| E2 | 2 | 0/3 | rejected |
+| E3 | 22 | 0/3 | rejected |
+| E4 | 243 | 0/3 | rejected |
+| E5 | 0 | 0/3 | rejected |
+| E6 | 267 | 0/3 | rejected |
+
+The 3 failing shots have fully regular EEA traces (max jump 1, S_69 and S_68 nonzero, nonzero XOR of error values).
+All 7,583 shots with irregular EEA rounds passed in the survey. Conclusion: v51's failures are not an EEA degeneracy. The cause is in Chien/Forney or in a variant-specific rewrite. Per the pre-registration rule, no post-hoc feature search was done.
