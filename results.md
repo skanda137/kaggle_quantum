@@ -284,3 +284,19 @@ Scratch folder deleted afterwards; nothing was submitted or committed except thi
 
 - Decision rule (pre-registered in v17): peak spread over 3 or more stages -> STOP, "no cheap slack". It is spread over all four regions. Phase 1 not started.
 - Caveats: stage boundaries are inferred, not named; "needed" is proxied by "nonzero on at least one of 69,632 shots".
+
+## dqi byte-swapped copy of the 33.62344 set: real build (2026-12-05, go-ahead via advisor note)
+Script: own/build/build_swap.sh (with pack_zip.py, reload_check.py); log ~/qcc/build_swap_20261205.log. Nothing submitted, original files unchanged (dqi 3fb3bafb…, parent zip 9654da5b… re-hashed at the end).
+- Rebuild: same pair (ops 103,675,520-521), 4 bytes, dqi sha 568a1a595b104445b932daa9d4c5d247c190fc2f3cf7539d1f2549f85758b2ec. Reload-equal True (also re-checked on the file extracted from the zip).
+- Zip: ~/qcc/build/swap_20261205/submission.zip, 151,341,433 B, sha256 b4483afcc975c18ed5696ca07b9364558537b3d8d779fa954623e58734165a66. 18 members in the parent's order; 17 unchanged members match pins_33_62344.json (size, CRC, sha256).
+- Official verifiers on the files extracted from the new zip:
+
+| salt | dqi Q / T / failures (value+phase) / R | invsqrt Q / cost / worst ratio | chemistry Q / T / lambda_eff / cost | ratios chem / dqi / invsqrt | GM |
+|---|---|---|---|---|---|
+| swap-01 | 900 / 316,112.2 / 1+0 / 1.19673 | 36 / 60,127.73 / 0.99882 | 405 / 12,872 / 46.8615 / 244,296,643 | 13.736 / 79.757 / 34.558 | 33.578 |
+| swap-02 | 900 / 316,113.3 / 1+0 / 1.19673 | 36 / 60,127.79 / 0.99882 | same | 13.736 / 79.757 / 34.558 | 33.578 |
+| swap-03 | 900 / 316,111.8 / 1+0 / 1.19673 | 36 / 60,127.74 / 0.99882 | same | 13.736 / 79.757 / 34.558 | 33.578 |
+
+All PASS; circuit_sha256 reported by the verifiers = 568a1a59 (dqi), 19ac00a3 (invsqrt). Chemistry and invsqrt costs equal the 33.62 set's survey-01 run.
+- One dqi failure on each of the 3 salts. Failure tally for this circuit (33.62 dqi, either serialization): 11 in 13 draws (0.85 per draw); pooled with v51: 14 in 23 (0.61 per draw). Three of three salts with exactly one failure has probability about 3% at 0.55 per draw, so the rate may be higher than 0.55; it does not change the plan (best of two still only adds).
+- Identity test (own/dqi/identity_test.py, original simulator seed only): the 4 known failing inputs (v51 survey-02 291/6, survey-04 397/114, survey-06 343/193; o3362 survey-01 209/17) all FAIL on the swapped file, and all other 1,020 shots in each of those 4 batches pass.
