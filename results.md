@@ -268,3 +268,19 @@ Pair chosen: ops 103,675,520 and 103,675,521, `CX q229 q138` then `CX q130 q118`
 | peak memory / wall time | 2.97 GiB / 15 s |
 
 Scratch folder deleted afterwards; nothing was submitted or committed except this note and the scripts. Not yet done (real build only, after a go-ahead): official dqi verifier on at least 3 salts, and the identity test showing the 4 known failing inputs still fail. Re-running the script with `--keep` reproduces the same file (same pair, sha 568a1a59...).
+
+## v17 invsqrt design study, Phase 0 (2026-12-05, read-only, invsqrt 19ac00a3)
+- The circuit has one named register (x = q0..q21); the 14 work qubits q22..q35 are unnamed, so stages were inferred from gate activity (own/invsqrt/stage_profile.py, 1,000-line windows) rather than from register allocation.
+- The x register doubles as workspace: CX/CCX/X target all 22 x qubits in most windows.
+- Rotations: 36 of 46 Z_POW in lines 10,174-12,000; the rest scattered in 24k-27k and at the end.
+- The 174 all-36-live stretches (liveness_spread_e20.json, 69,632 shots), by inferred region:
+
+| region (lines) | stretches | checkpoints |
+|---|---|---|
+| A forward arithmetic before the first rotation (0-10,174) | 29 | 52 |
+| B main rotation block (10,174-12,000) | 15 | 30 |
+| C 12,000-23,000 | 93 | 172 |
+| D 23,000-end | 37 | 44 |
+
+- Decision rule (pre-registered in v17): peak spread over 3 or more stages -> STOP, "no cheap slack". It is spread over all four regions. Phase 1 not started.
+- Caveats: stage boundaries are inferred, not named; "needed" is proxied by "nonzero on at least one of 69,632 shots".
