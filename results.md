@@ -303,3 +303,8 @@ All PASS; circuit_sha256 reported by the verifiers = 568a1a59 (dqi), 19ac00a3 (i
 
 ## v18 cost breakdown, evidence only (2026-12-06)
 Report: own/checks/breakdown_report.md (new script own/checks/dqi_profile.py). Handoff unit prices confirmed; exact cuts for +2.0 alone: invsqrt -5.72 Q or -265.6 T-eq, dqi -74.6 Q or -50,260 Toffolis, chemistry -64.4 Q, -2,047 Toffolis or -15.9% lambda (the handoff's linearised 55k / ~80 / 2,300 are overstated; same conclusion). Components under the 50% flag: chemistry loaders (31.7%), inner state prep (49.5%), temporary qubits (22.4%), lambda (15.9%); invsqrt stage A Toffolis (42.7%) and work qubits (41%, but all live per v17). dqi: no named components in the file (registers S 840 qubits, E 49,140 bits; first 62% of ops are classical, 0 Toffolis); its Toffolis are spread with no 2.5% window above 13.9%.
+
+## v19 evidence checks (2026-12-06)
+Report: own/checks/checks_v19.md (scripts own/checks/dqi_reg_span.py, chem_qroam_curve.py).
+- dqi: the 840 syndrome qubits (S0..S69, 12 each) are the verifier's input and output registers (validate_registers; restored on every shot) and count towards Q. All 70 are in use from the first to the last quantum op. Floor Q = 840 gives at most -12.9% dqi cost, short of the -15.9% for +2.0.
+- chemistry: the 287 temporaries come from the official cost formula (inner state-prep QROAM), not from circuits. The formula picks its own block exponent k = 4 for R=9, B=127, C=45, brot=7; at k = 3 the formula's T x Q would be 19.7% lower (15,968 x 262 vs 12,872 x 405), but a submission cannot set k. Loader batching curve not computable without building loaders.
