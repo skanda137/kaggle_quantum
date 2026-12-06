@@ -308,3 +308,6 @@ Report: own/checks/breakdown_report.md (new script own/checks/dqi_profile.py). H
 Report: own/checks/checks_v19.md (scripts own/checks/dqi_reg_span.py, chem_qroam_curve.py).
 - dqi: the 840 syndrome qubits (S0..S69, 12 each) are the verifier's input and output registers (validate_registers; restored on every shot) and count towards Q. All 70 are in use from the first to the last quantum op. Floor Q = 840 gives at most -12.9% dqi cost, short of the -15.9% for +2.0.
 - chemistry: the 287 temporaries come from the official cost formula (inner state-prep QROAM), not from circuits. The formula picks its own block exponent k = 4 for R=9, B=127, C=45, brot=7; at k = 3 the formula's T x Q would be 19.7% lower (15,968 x 262 vs 12,872 x 405), but a submission cannot set k. Loader batching curve not computable without building loaders.
+
+## Kaggle public score of the dqi byte-swapped copy (zip b4483afc…, dqi 568a1a59…)
+Public 33.62335 (submitted by the user on 2026-12-05; score relayed from the advisor's handoff on 2026-12-06, not seen by the agent on Kaggle). Original 33.62344 set: 33.62344. The 0.00009 difference is consistent with 0 dqi failures on both public draws plus a slightly different mean Toffoli count per draw (1 failure would show about 33.57). Both stay selected as finals whatever the public scores.
