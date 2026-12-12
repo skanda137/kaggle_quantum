@@ -311,3 +311,6 @@ Report: own/checks/checks_v19.md (scripts own/checks/dqi_reg_span.py, chem_qroam
 
 ## Kaggle public score of the dqi byte-swapped copy (zip b4483afc…, dqi 568a1a59…)
 Public 33.62335 (submitted by the user on 2026-12-05; score relayed from the advisor's handoff on 2026-12-06, not seen by the agent on Kaggle). Original 33.62344 set: 33.62344. The 0.00009 difference is consistent with 0 dqi failures on both public draws plus a slightly different mean Toffoli count per draw (1 failure would show about 33.57). Both stay selected as finals whatever the public scores.
+
+## v20 chemistry shape sensitivity and slack (2026-12-12)
+Report: own/checks/checks_v20.md (script own/checks/chem_shape_sens.py). Formula terms only, loaders and lambda held fixed. One step on R (9 -> 8) is worth -398 Toffolis and -1 qubit (+0.38 GM by formula); one step on C -81 (+0.07); one step on B -2 (+0.002). Reaching -15.9% on one axis alone needs R = 4, B = 63 or C = 20. Accuracy slack at the current shape: error_1 19.99999996 mHa, error_2 19.99999996 mHa against 20 mHa, i.e. none. Item 3 (compare with chemistry set 2bcbcb08) not done: its files are not on this machine.
