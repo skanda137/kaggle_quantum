@@ -314,3 +314,6 @@ Public 33.62335 (submitted by the user on 2026-12-05; score relayed from the adv
 
 ## v20 chemistry shape sensitivity and slack (2026-12-12)
 Report: own/checks/checks_v20.md (script own/checks/chem_shape_sens.py). Formula terms only, loaders and lambda held fixed. One step on R (9 -> 8) is worth -398 Toffolis and -1 qubit (+0.38 GM by formula); one step on C -81 (+0.07); one step on B -2 (+0.002). Reaching -15.9% on one axis alone needs R = 4, B = 63 or C = 20. Accuracy slack at the current shape: error_1 19.99999996 mHa, error_2 19.99999996 mHa against 20 mHa, i.e. none. Item 3 (compare with chemistry set 2bcbcb08) not done: its files are not on this machine.
+
+## v21 refit notebooks read as data (2026-12-12)
+Report: own/checks/checks_v21.md. Neither notebook tries R below 9: both refit W and H2_I at the existing shape and fixed angle words, minimising lambda_eff under error_1, error_2 <= 20 mHa minus a margin and an E_gap floor (own projected-gradient search; torch L-BFGS then OWL-QN). R = 8 would need new loader circuits for a 1,092-row word table (now 1,219), which the refit code cannot produce; break-even lambda rise 3.4%. Also in the files: "Past the One-Norm Kink" v12 reports public LB 33.63200 (maoxin123 3,220-Toffoli loaders + refit, chemistry cost 244,111,283.61); not verified, files not here.
