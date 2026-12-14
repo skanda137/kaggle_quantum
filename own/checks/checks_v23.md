@@ -11,7 +11,11 @@ R(k) at N = 102,400 shots, log2_delta -128 (verifier's own functions): k=0 1.191
 | ours 33.62344 | 13.73576 | 34.55775 | 80.1231 | 33.62936 | 33.57803 | 33.53459 | 33.62344 | 80.0808 | 1.191890 |
 | apex 33.63550 | 13.74623 | 34.56681 | 80.1278 | 33.64150 | 33.59016 | 33.54670 | 33.63550 | 80.0849 | 1.191898 |
 
-Both public scores sit at the same factor 0.99947 on the cost product below the local k=0 value (-0.0059 GM); one failure would be -0.46% on dqi. The offset is common to both sets, so it does not change the +0.012 gap. The public scores alone cannot say which task's term carries it (k=0 at N ~ 101,800 shots would give it on dqi; a slightly different scorer baseline would too). The advisor's 34.548 for apex invsqrt is not 2,077,880 / 60,112.00 = 34.567.
+Both public scores sit at the same factor 0.99947 on the cost product below the local k=0 value (-0.0059 GM).
+
+**Cause (corrected 2026-12-14, after the advisor's note):** our invsqrt reference cost 2,077,880 is wrong. The official value is 2,076,774.233715282 (= 260 x 7,987.593; the Kink notebook's REF, whose dqi 24,439,463,583,672.93 and chemistry 3,355,599,588.316 match ours). Ours came from the paper's rounded C, 260 x 7,988 = 2,076,880, then mistyped as 2,077,880 (results.md line 29; line 145's ratio 34.541 was computed with 2,076,880). Ratio 1.000532 = the whole offset. The advisor's 34.548 is right (2,076,774 / 60,112.00); my "slip" call above was wrong.
+
+With the official constant, k=0 GM: ours 33.62339 (public 33.62344), apex 33.63553 (public 33.63550). Both public draws had 0 dqi failures. Corrected k=1 / k=2: ours 33.57207 / 33.52864, apex 33.58420 / 33.54075. The +0.012 gap is unchanged.
 
 ## 2. Replay of known failing inputs
 
@@ -46,3 +50,20 @@ Every known failing input fails on both files (26 inputs, both directions, 0 exc
 | total | 7 / 5 draws | 5 / 5 draws |
 
 All value errors, 0 phase errors. Ours over all 18 draws: 18 failures (1.0 per draw). Apex: 5 in 5 (1.0 per draw). Mean Toffolis per draw: ours 316,111-316,114, apex 316,094-316,099 (-17).
+
+## 5. Failure structure (v23_fail_struct.py, 28 draws with per-shot records, 2,867,200 shots, 26 failures)
+
+| error weight | shots | failures |
+|---|---|---|
+| 16 | 3 | 3 |
+| 17 | 2 | 2 |
+| 18 | 9 | 0 |
+| 19 | 21 | 0 |
+| 20-26 | 85,888 | 0 |
+| 27-29 | 558,631 | 3 |
+| 30-35 | 2,222,646 | 18 |
+
+- Two classes. Weight <= 17: 5 of 5 shots fail, on three different files (3fb3bafb, de246c6a), so every sampled shot of weight 16-17 fails (deterministic). Weight >= 27: 21 failures in 2.78M shots (~7.5e-6 per shot), spread over weights 27-35 with no peak. Weights 18-26: 0 in ~86k.
+- Rates per draw (102,400 shots): low-weight class ~0.18, high-weight class ~0.75.
+- Common to all 26: value errors, all 70 syndrome registers wrong (389-442 of 840 bits), 0 dirty ancillas, error positions spread over the whole range (min 1-646, max 3,509-4,091), no repeated error value.
+- Ceiling of a fix for the low-weight class only: 0.18 x 0.05 = +0.009 GM per draw, break-even fix cost ~250 mean Toffolis. No feature found that separates the high-weight failures from passing shots of the same weight.

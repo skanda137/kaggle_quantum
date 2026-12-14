@@ -333,3 +333,9 @@ Report: own/checks/checks_v23.md (scripts own/checks/dqi_opdiff.py, v23_replay.s
 - Replay: 26 known failing inputs (15 ours, 3 swapped copy, 3 v51, 5 apex), each run on the other file with the original inputs and simulator seed: all fail on both files. Same input-determined defect.
 - Op diff: 16 hunks, ~3,000 ops replaced in ops 115.9M-131.9M, measurement-plus-conditional gadgets replacing 83 three-qubit gates: logic change, not peephole.
 - Fixed salts: ours 1,1,2,2,1 (7 in 5); apex 2,0,2,1,0 (5 in 5). Ours over 18 draws: 18 failures. Same rate within noise.
+
+## Correction: invsqrt reference cost (2026-12-14)
+The invsqrt reference cost used here since the first scoring table, 2,077,880, is wrong: the official value is 2,076,774.233715282 (260 x 7,987.593; the "Past the One-Norm Kink" notebook's REF, whose dqi and chemistry values equal ours). Ours was the paper's rounded 260 x 7,988 = 2,076,880, mistyped. It inflated every invsqrt ratio and GM in this file by 0.0532% / about +0.006 GM (unit prices in own/checks/breakdown_report.md likewise; conclusions unchanged). With the official value, the local k=0 GM equals the public score for both sets (ours 33.62339 vs 33.62344; apex 33.63553 vs 33.63550), so both public draws had 0 dqi failures. The advisor's figure was right; the v23 "slip" remark was wrong (fixed in checks_v23.md).
+
+## v23 follow-up: dqi failure structure (2026-12-14)
+own/checks/v23_fail_struct.py over the 28 draws with per-shot records (2,867,200 shots, 26 failures): every sampled shot of error weight 16-17 fails (5 of 5, on 3fb3bafb and de246c6a); weights 18-26 0 of ~86k; weights 27-35 21 failures in 2.78M shots with no weight peak. Low-weight class ~0.18 failures per draw (fix ceiling ~+0.009 GM, break-even ~250 Toffolis); high-weight class ~0.75 per draw, no separating feature found. Details in own/checks/checks_v23.md section 5.
