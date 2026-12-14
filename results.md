@@ -339,3 +339,4 @@ The invsqrt reference cost used here since the first scoring table, 2,077,880, i
 
 ## v23 follow-up: dqi failure structure (2026-12-14)
 own/checks/v23_fail_struct.py over the 28 draws with per-shot records (2,867,200 shots, 26 failures): every sampled shot of error weight 16-17 fails (5 of 5, on 3fb3bafb and de246c6a); weights 18-26 0 of ~86k; weights 27-35 21 failures in 2.78M shots with no weight peak. Low-weight class ~0.18 failures per draw (fix ceiling ~+0.009 GM, break-even ~250 Toffolis); high-weight class ~0.75 per draw, no separating feature found. Details in own/checks/checks_v23.md section 5.
+- Correction (same day): the low-weight rate above is biased (per-shot records only for draws with failures). From the verifier's sampling law, weight <= 17 occurs 0.078 times per draw, so that class is ~0.08 failures per draw and a fix is worth at most ~+0.004 GM. Weights <= 15: 0.003 per draw. Not pursued (checks_v23.md section 5a).
