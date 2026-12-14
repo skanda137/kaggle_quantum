@@ -326,3 +326,10 @@ Source: Kaggle notebook "Google Quantum AI VQCC 33.63550 SOTA Apex" (output zip 
 - dqi, salt '': PASS, Q 900, Toffolis 316,094.0, 2 value errors + 0 phase errors, R 1.20139, cost 307,598,800,549.5.
 - GM by formula at equal dqi failures: 0 failures apex 33.6415 vs ours 33.6294; 1 failure 33.5902 vs 33.5781 (+0.012 deterministic, from chemistry and invsqrt). At this salt's 2 failures: 33.5467. Notebook reports public LB 33.63550.
 - Staged unchanged as ~/qcc/build/apex_20261214/submission.zip and C:\Users\HP\kaggle_submit\submission.zip (same sha). Not submitted by the agent.
+
+## v23 dqi replay, apex de246c6a vs ours 3fb3bafb (2026-12-14)
+Report: own/checks/checks_v23.md (scripts own/checks/dqi_opdiff.py, v23_replay.sh, v23_collect.py). Fixed salts and earlier draws' salts only.
+- Offset: both public scores are a common factor 0.99947 below the local k=0 cost product (-0.006 GM); the +0.012 gap is unaffected; which task carries the offset is not identifiable from public scores.
+- Replay: 26 known failing inputs (15 ours, 3 swapped copy, 3 v51, 5 apex), each run on the other file with the original inputs and simulator seed: all fail on both files. Same input-determined defect.
+- Op diff: 16 hunks, ~3,000 ops replaced in ops 115.9M-131.9M, measurement-plus-conditional gadgets replacing 83 three-qubit gates: logic change, not peephole.
+- Fixed salts: ours 1,1,2,2,1 (7 in 5); apex 2,0,2,1,0 (5 in 5). Ours over 18 draws: 18 failures. Same rate within noise.
