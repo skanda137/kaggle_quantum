@@ -317,3 +317,12 @@ Report: own/checks/checks_v20.md (script own/checks/chem_shape_sens.py). Formula
 
 ## v21 refit notebooks read as data (2026-12-12)
 Report: own/checks/checks_v21.md. Neither notebook tries R below 9: both refit W and H2_I at the existing shape and fixed angle words, minimising lambda_eff under error_1, error_2 <= 20 mHa minus a margin and an E_gap floor (own projected-gradient search; torch L-BFGS then OWL-QN). R = 8 would need new loader circuits for a 1,092-row word table (now 1,219), which the refit code cannot produce; break-even lambda rise 3.4%. Also in the files: "Past the One-Norm Kink" v12 reports public LB 33.63200 (maoxin123 3,220-Toffoli loaders + refit, chemistry cost 244,111,283.61); not verified, files not here.
+
+## v22 public "33.63550 SOTA Apex" set checked (2026-12-14)
+Source: Kaggle notebook "Google Quantum AI VQCC 33.63550 SOTA Apex" (output zip downloaded by the user as Downloads\submission (3).zip; notebook read as JSON text only, not executed). Copied to ~/qcc/dl/apex_20261214/, members hashed, official verifiers run through the isolated runner on the extracted files, reload check (load kmb, re-save, byte-equal) on all 17 kmb files: all equal.
+- Zip sha256 b0aceb95953335941838b4f2cdb1ee7601ee236b471c937c1fac8a85d39aad8f, 151,416,681 bytes. Members: dqi de246c6a, invsqrt e7528f5d, 15 loaders (= Kink notebook ldr15 pins 5bca5b7a, afe31dc6, 2273bfeb ...), weights npz 2cd1e4fe (not the Kink npz 9868aa69). All three tasks differ from our finals.
+- chemistry, salts '', draw-01..04: all PASS and identical (salt only seeds measurement outcomes): T 12,862, Q 405, lambda_eff 46.86222183, error_1/error_2 19.99999996 mHa, cost 244,110,468.36 (ours 244,296,643, -0.076%).
+- invsqrt, salt '': PASS, Q 36, T-eq 1,669.78, cost 60,112.00 (ours 60,127.75, -0.026%), worst error/tol 0.99882.
+- dqi, salt '': PASS, Q 900, Toffolis 316,094.0, 2 value errors + 0 phase errors, R 1.20139, cost 307,598,800,549.5.
+- GM by formula at equal dqi failures: 0 failures apex 33.6415 vs ours 33.6294; 1 failure 33.5902 vs 33.5781 (+0.012 deterministic, from chemistry and invsqrt). At this salt's 2 failures: 33.5467. Notebook reports public LB 33.63550.
+- Staged unchanged as ~/qcc/build/apex_20261214/submission.zip and C:\Users\HP\kaggle_submit\submission.zip (same sha). Not submitted by the agent.

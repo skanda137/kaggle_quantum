@@ -26,3 +26,11 @@ Per-file attribution from the same fork:
 | chemistry | 15 loaders (f5edd890… etc.) + weights 27ee56ef | as above; the 33.62341 to 33.62344 step was a weight refit |
 
 Source note: this list is the fork's summary of the parent's credits, not a copy taken from the parent V106 page itself. Check it against the parent page before any public write-up.
+
+## 33.63550 "SOTA Apex" set (zip sha256 b0aceb95…, 151,416,681 bytes)
+
+Kaggle notebook "Google Quantum AI VQCC 33.63550 SOTA Apex", built from the public dataset ozertuu/quantum-sim-linalg-cache. Credits as listed in the notebook (quoted as given, not checked upstream):
+
+- Chemistry (npz 2cd1e4fe + 15 loaders): goodpjw2008, maoxin123, kalidenaiarys, dennis6886, atakanaldemir, mizeroluckygall, avazaku. The loaders equal those pinned in goodpjw2008's "Past the One-Norm Kink" notebook (maoxin123 3,220-Toffoli loaders).
+- invsqrt (e7528f5d): maoxin123, evgendvorkin, lightningv08.
+- dqi (de246c6a): tonylica, LogicLab, konradbhopenottaken, goodpjw2008, lightningv08.
