@@ -44,3 +44,7 @@ Registers: 4,165 (S0-S69 and E0-E4094 only). Each stores 12 u32 indices; S entri
 Per-ancilla first/last op and idle gaps: every ancilla's first touch is in 82,255,946-82,300,410 and every last touch is in 131,969,281-132,044,115. Max idle gap per qubit 1.20M-6.35M ops, 1-9 gaps over 1M ops each; the gaps are not aligned across qubits, so they do not open a window with fewer live.
 
 Item 4 as asked (3-qubit ops touching the qubit, below 700 x 12 = 8,400): 50 of the 60 ancillas are below it, from 509 (qubit 347) to 7,896 (qubit 1). This counts static 3-qubit ops incident on the qubit, which is not the mean per-shot Toffoli cost of removing it, so the comparison does not license a conclusion either way.
+
+## 3. Same profile on the apex dqi de246c6a (the file the brief named)
+
+Identical structure: 900 qubits, 840 named by S0-S69, the same 60 unnamed ancilla indices, peak 60 live, ops with fewer than 60 live 122,486 of 132,045,809 (0.09%), fewer than 48 90,024 (0.07%), fewer than 36 72,026 (0.05%). Total 3-qubit ops 318,924 (S-qubit incidences 767,032). The ancilla layout is the same in both files, so section 2's conclusion holds for the apex dqi as well.
