@@ -31,7 +31,7 @@ n = len(ops)
 cls = ops & 0x70
 def stream(sid): return np.frombuffer(m, dtype=np.uint32, count=secs[sid][1] // 4, offset=secs[sid][0])
 
-first = np.full(nq, -1, dtype=np.int64); last = np.full(nq, -1, dtype=np.int64)
+first = np.full(nq, n, dtype=np.int64); last = np.full(nq, -1, dtype=np.int64)
 touch = np.zeros(nq, dtype=np.int64); toff = np.zeros(nq, dtype=np.int64)
 anc_set = np.zeros(nq, dtype=bool); anc_set[anc] = True
 anc_hits = collections.defaultdict(list)
@@ -44,7 +44,7 @@ for sids, sel in ((2, 3, 4), 0x30), ((5, 6), 0x20), ((7,), None):
         touch += np.bincount(q, minlength=nq)
         if sel == 0x30: toff += np.bincount(q, minlength=nq)
         o = idx.astype(np.int64)
-        np.minimum.at(first, q, np.where(first[q] < 0, o, np.minimum(first[q], o)))
+        np.minimum.at(first, q, o)
         np.maximum.at(last, q, o)
         keep = anc_set[q]
         for qq, oo in zip(q[keep].tolist(), o[keep].tolist()): anc_hits[qq].append(oo)
