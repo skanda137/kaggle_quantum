@@ -55,3 +55,14 @@ ecf0e293 is the only file that has produced a phase error: 1 in 5 draws, against
 | added opcodes | CX 0x21 2,299; 3-qubit 0x31 49; 1-qubit 0x11 16; HMR 0x50 7; conditional 0xa0 25; 0xc2 106 |
 
 The edits are confined to ops 115.9M-123.2M (5.5% of the file, the start of the quantum section), not to one block: 33 hunks spread over 7.3M ops. The file is 1,495 ops longer but costs 4 fewer mean Toffolis per shot (316,090 vs 316,094) and 19 fewer static (318,905 vs 318,924). The diff covers both changes the notebook describes (Atakan Aldemir's shortened phase checks, plus one swapped commuting CX pair).
+
+## 4. Per-salt failure counts, every file, both units (v = value, p = phase)
+
+| file | draws | failed shots total (phase) | draws with >= 1 failure | per salt |
+|---|---|---|---|---|
+| ecf0e293 (new) | 5 | 2 (1) | 2 | '' 0v+0p, draw-01 0v+1p, draw-02 0v+0p, draw-03 0v+0p, draw-04 1v+0p |
+| de246c6a (apex) | 5 | 5 (0) | 3 | '' 2v, draw-01 0v, draw-02 2v, draw-03 1v, draw-04 0v |
+| 3fb3bafb (ours) | 15 | 15 (0) | 12 | '' 1v, draw-01 1v, draw-02 2v, draw-03 2v, draw-04 1v, survey-01..05 1v each, survey-06 0v, survey-07 2v, survey-08 1v, survey-09 0v, survey-10 0v |
+| 568a1a59 (swapped copy) | 3 | 3 (0) | 3 | swap-01 1v, swap-02 1v, swap-03 1v |
+
+Earlier wording ("2 of 5", "5 of 5", "18 of 18") meant failed shots over draws; the "18 in 18" also counted the 3 swapped-copy draws with the 15 of 3fb3bafb, which is wrong since they are different files. Corrected: 3fb3bafb 15 failed shots in 15 draws (1.00 per draw), 568a1a59 3 in 3 (1.00), de246c6a 5 in 5 (1.00), ecf0e293 2 in 5 (0.40). The per-draw rates are what section 1's replay makes moot: ecf0e293's failing-input set is a superset of apex's, so its lower count is the draw, not the circuit.
