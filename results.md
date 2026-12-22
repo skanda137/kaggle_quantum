@@ -419,3 +419,12 @@ Read-only on the apex set (chem tables dumped to `~/qcc/runs/chem_tables_apex.np
 - **invsqrt 36→35:** relabelling was closed on 2026-12-05 (174 all-live stretches). Only a redesign remains (Jake's unbuilt "Family C"), which needs his generator.
 - **Papers read** (via a fetch agent): arXiv 2612.20052 (JHU, an agentic search over the 260-qubit reference, best 251 qubits / 6,989 Toffolis) and arXiv 2610.23832 (the competition's seed paper). Neither has a sub-36-qubit invsqrt, an AND-minimising loader method or a DQI decoder trick beyond the reference.
 - **Net:** no own change reaches 34 with the files we have. Unlocking it needs Jake's Apache-2.0 repo (dqi "split Thiele chain", estimated −5.6% of T ≈ 34.29; invsqrt Family C). Separately, the public 33.79162 set needs adoption checks. Both depend on user downloads. Finals unchanged: apex 33.63550 + original 33.62344.
+
+## v30 brief — sign-freedom test (A) and source check (B) (2026-12-22)
+
+Tables and quotes are in `own/checks/checks_v30.md`.
+- **Jake quotes, provenance.** "Split Thiele chain, −8.9k each way (est.), −5.6% of T" comes from `docs/dqi/research-decoders-2026.md`. Family C comes from `docs/invsqrt/`. A web-fetch agent read both; I have not checked either file myself, and neither is on the README. They stay unverified until B5.
+- **A1.** The errors compare the rebuilt Hamiltonian with the FCIDUMP integrals (dfthc_math.py:216–220, 336–344; limits verify.py:122–123). They never compare against an original table. u enters only as u uᵀ and through |overlap| (dfthc_math.py:84, 186), so the result does not depend on sign. Float re-evaluation of flipped angles is untested against the 4.1e-11 slack.
+- **A2.** Loaders are 6,440 of 12,862 Toffolis (50.07%), 3.09–3.79% each. So the 8% bound is ≤ 515 Toffolis against the 409 needed.
+- **A3.** No compiler source is on disk (the notebook credits names only, with no licence; zikuanqi attributes this loader family to an unpublished compiler). A stopped at step 3 as the brief instructs; step 4 was not run.
+- **B.** `Downloads\jake_repo\` and `Downloads\gpj_3379\` are not present; steps 5–7 are pending the user's downloads.
