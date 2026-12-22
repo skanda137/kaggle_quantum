@@ -432,3 +432,7 @@ Tables and quotes are in `own/checks/checks_v30.md`.
 ## v31 brief — not run (2026-12-23)
 
 `Downloads\jake_repo\`, `Downloads\gpj_3379\` and `Downloads\agnuxo_chem\` are all missing, so steps 1–3 had no input. No file was read, built or verified. Waiting for the user's downloads. Finals unchanged.
+
+## Correction to v30: there are no redundant loader ANDs (2026-12-23)
+
+v30 reported one redundant AND in each of loaders 7 and 11. That was a bug in `v30_redund.py`: it treated `HMR` as a no-op instead of resetting the qubit to 0. Loaders 7 and 11 reuse ancillas after `HMR`, so later AND values were computed from stale contents. Re-run with `HMR` resetting (`own/checks/v32_diag_red.py`): every AND in loaders 7 and 11 is linearly independent of the base signals and all earlier ANDs. The other 13 loaders measure only at the end and are unaffected (0 redundant). `v32_patch_redundant.py`, which would have replaced them with CX networks, found nothing to patch and wrote no file. The +0.001 GM item is withdrawn.
