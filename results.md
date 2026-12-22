@@ -428,3 +428,7 @@ Tables and quotes are in `own/checks/checks_v30.md`.
 - **A2.** Loaders are 6,440 of 12,862 Toffolis (50.07%), 3.09–3.79% each. So the 8% bound is ≤ 515 Toffolis against the 409 needed.
 - **A3.** No compiler source is on disk (the notebook credits names only, with no licence; zikuanqi attributes this loader family to an unpublished compiler). A stopped at step 3 as the brief instructs; step 4 was not run.
 - **B.** `Downloads\jake_repo\` and `Downloads\gpj_3379\` are not present; steps 5–7 are pending the user's downloads.
+
+## v31 brief — not run (2026-12-23)
+
+`Downloads\jake_repo\`, `Downloads\gpj_3379\` and `Downloads\agnuxo_chem\` are all missing, so steps 1–3 had no input. No file was read, built or verified. Waiting for the user's downloads. Finals unchanged.
