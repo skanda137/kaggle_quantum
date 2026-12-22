@@ -436,3 +436,10 @@ Tables and quotes are in `own/checks/checks_v30.md`.
 ## Correction to v30: there are no redundant loader ANDs (2026-12-23)
 
 v30 reported one redundant AND in each of loaders 7 and 11. That was a bug in `v30_redund.py`: it treated `HMR` as a no-op instead of resetting the qubit to 0. Loaders 7 and 11 reuse ancillas after `HMR`, so later AND values were computed from stale contents. Re-run with `HMR` resetting (`own/checks/v32_diag_red.py`): every AND in loaders 7 and 11 is linearly independent of the base signals and all earlier ANDs. The other 13 loaders measure only at the end and are unaffected (0 redundant). `v32_patch_redundant.py`, which would have replaced them with CX networks, found nothing to patch and wrote no file. The +0.001 GM item is withdrawn.
+
+## v31 — Jake repo grep and the 33.82 set's adoption checks (2026-12-23)
+
+Tables and quotes are in `own/checks/checks_v31.md`; scripts `own/checks/v32_{verify_s5,replay_s5}.sh`, `v32_gm.py`.
+- **Jake's repo kills both leads in his own notes.** Split Thiele chain: "KILLED on day 1 (Dec 4)" (docs/dqi/lane-dqi2.md:9). 35-qubit invsqrt: "closed" (PLAN.md:375), with MAIN alone costing at least 45 Toffolis against a 47.7 break-even (lane-invsqrt.md). Sign gauge: already tried, his best new loader was 221 Toffolis. Generators not built.
+- **The 33.82 set (submission (5).zip, 69bc45e5…)** keeps the 15 apex loaders, refits the npz and brings a new invsqrt 823de962 (59,181.6, worst 0.99981) and a new dqi a245d193 (mean T ≈ 315,697). All 15 official runs on the 5 fixed salts PASS. GM is 33.825 at 0 dqi failures and 33.773 at 1. dqi value failures 2 in 5 draws (apex: 5 in the same 5 salts); 0 phase errors; ecf0e293's phase-error input passes. a245d193 fails 2 inputs our files pass and passes 23 of 28 that ours fail, as expected for a different decoder. Nothing staged; the user's download is the artefact.
+- The +0.001 redundant-AND item is withdrawn (see the correction entry above).
