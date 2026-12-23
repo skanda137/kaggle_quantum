@@ -452,3 +452,11 @@ Tables are in `own/checks/checks_v32.md`; scripts `own/checks/v32_inv_{ops,rate,
 - **Shapes.** The top 15 shapes are ripple-carry adders and their measurement-based uncomputes, a barrel shifter, controlled swap networks, the phase stage and the leading-zero flags. They cover 46% of the expected Toffolis.
 - **Old → new (60,112 → 59,182).** −27.56 Toffolis: −4.5 before the first rotation and −23.0 from it on. −0.87 from T base, +2.59 from rotations (tighter margin). Net −25.84 Toffoli-equivalents. Only 12 shapes are shared; the saving comes from a re-laid-out rotation/uncompute stage, not from a single shape.
 - **Dead Toffolis: 0 in both files.** Two checks (literal next-touch and symbolic liveness) both caught their planted controls. There are 2 conditional-HMR cases that were not proven either way, worth 0.37 expected Toffolis together. 6 Toffolis never execute and already cost 0.
+
+## v34–v35 — redesign search; the 33.83 set explained and checked (2026-12-23)
+
+Tables are in `own/checks/checks_v35.md`.
+- **invsqrt levers on 823de962: all closed.** Angle LP = current, no rotation can be dropped, 0 measurement-convertible uncomputes, the T cannot be folded, 35 qubits blocked. One more rotation on an input bit costs at least 7.06 Toffoli-eq.
+- **The 33.83 download** (`Downloads\submission (5).zip`, edb5f77c…) changes only invsqrt (d7c2b757…). It flips every rotation to `X; Z_POW(2 − a′); X`, which adds a free global phase constant to the angle fit: margin ×1.125, −0.79 Toffoli-eq, invsqrt 59,181.6 → 59,153.3. My LP with a free constant gives the same bound (44,835,455 vs the file's 44,834,995), so nothing is left in that trick. Official invsqrt verifier, 5 fixed salts: all PASS. GM 33.83033 / 33.77880 / 33.83055 / 33.83050 / 33.77895 (+0.0054 on every draw over the 33.82 set; chemistry and DQI bytes unchanged). It shares DQI a245d193 with the 33.82 set.
+- **Chemistry refit: no gain.** My own constrained optimiser on (w, W) reproduces the verifier exactly. The downloaded fit sits on ties of the verifier's row-to-eigenvector assignment (margin 7.5e-8). With every competing assignment held, no feasible step lowers λ_eff: the fit is a local optimum.
+- Nothing staged; no zip above 33.83 exists.
