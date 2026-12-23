@@ -460,3 +460,10 @@ Tables are in `own/checks/checks_v35.md`.
 - **The 33.83 download** (`Downloads\submission (5).zip`, edb5f77c…) changes only invsqrt (d7c2b757…). It flips every rotation to `X; Z_POW(2 − a′); X`, which adds a free global phase constant to the angle fit: margin ×1.125, −0.79 Toffoli-eq, invsqrt 59,181.6 → 59,153.3. My LP with a free constant gives the same bound (44,835,455 vs the file's 44,834,995), so nothing is left in that trick. Official invsqrt verifier, 5 fixed salts: all PASS. GM 33.83033 / 33.77880 / 33.83055 / 33.83050 / 33.77895 (+0.0054 on every draw over the 33.82 set; chemistry and DQI bytes unchanged). It shares DQI a245d193 with the 33.82 set.
 - **Chemistry refit: no gain.** My own constrained optimiser on (w, W) reproduces the verifier exactly. The downloaded fit sits on ties of the verifier's row-to-eigenvector assignment (margin 7.5e-8). With every competing assignment held, no feasible step lowers λ_eff: the fit is a local optimum.
 - Nothing staged; no zip above 33.83 exists.
+
+## v33 Jake's DQI generator probe (2026-12-23)
+Tables and quotes are in `own/checks/checks_v33.md`. Read-only; nothing built.
+- Handoff scan clean (the only hit is the rule sentence against co-author lines). It was already committed by the user as 51c5429.
+- **Fewer DQI ancillas: closed by Jake's own lane.** lane-dqi4.md prices a 900 − k peak at ≥ 2,409 Toffolis per qubit for every k from 1 to 10, against the 702 a qubit is worth. The 4,025-position scan holds 890 values at full rank (891 of 891), so none can be replayed. Each carried value costs ≥ 1,276 Toffolis to remake, and the ladder narrows at 2,009 per qubit. The lane was retired DRY on Dec 3. Measured on their base 3fb3bafb, not on our a245d193.
+- **gen/dqi build: not run.** `replay.cc` re-emits a base `.kmb` given as input (`--from`), so a sha match would only prove a copy. Its table holds 3fb3bafb and 4b572141 only. `vendor/` is missing; the fetch needs network, the build needs `mold`, and the sandbox has no network.
+- Route 1 of the handoff (fewer DQI ancillas) is withdrawn.
