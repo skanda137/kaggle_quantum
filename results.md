@@ -545,3 +545,13 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
 - Weight law (verifier formula): P(w<=17) 0.079 shots/draw (already failed by design), w=18 0.28, w=19 1.11, w<=20 5.6. R(k): 1.19126, 1.19673, 1.20139, 1.20558, 1.20946, 1.21311 for k=0..5; one failed shot = ~1,450 Toffolis.
 - Dropping w=18..19 handling must save ~2,000 Toffolis/shot; Jake's lane-dqi2 "Direction 3" prices that pole logic at ~550 (and approximate zero tests, zero-divisor guards, carried flags all negative). Closed.
 - Web search of the public Code tab: nothing above 33.94667 found.
+
+## v42b (2026-12-24): user asked to try the weight-18/19 drop anyway — measured, no file built
+- `own/dqi/v42_inputs.py` (forced-weight probe inputs via the official sample_shots, own seeds 42016..42021) + `v42_sim_weights.sh` (v40 value simulator, f49a1192) + `v42_cand.py`. Logs `~/qcc/runs/v42/sim_*.txt`, `cand.txt`.
+- 1,024 shots per weight: w16 and w17 fail 1024/1024; w18..w21 fail 0/1024; typical 8,192 fail 0. The design edge is exactly 17/18.
+- Gates idle on all 8,192 typical shots: 64 (all Toffoli-class). By weight they split into parity groups, not a w18/19 block:
+  - 9-CCX ladder at op 119,223,027 fires at w17, 19, 21 (w21 = 14 shots/draw, so it must stay);
+  - two 12-CCX groups (ops 119,284,055.., 151,852,561..) fire only at w17 and w19;
+  - 24 CCX + 1 CCZ at op 157,902,316.. fire at w18 and w20 (w20 = 4.1 shots/draw, must stay);
+  - two 3-step triples (ops 154,302,932.., 157,525,170..): one gate each fires only at w18.
+- Removable for w<=19 only: the 24 + 2 idle gates plus whatever part of their always-firing flag logic is exclusive to them (Jake prices a pole group at ~550). Break-even: w19 = 1.11 failed shots/draw = ~1,600 Toffolis; w18 = 0.28 = ~400. The exclusive w18 gates are 2. Net negative on every cut; no file built, nothing to submit.
