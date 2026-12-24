@@ -514,3 +514,11 @@ Tables are in `own/checks/checks_v39.md`; scripts `own/checks/v39_*.py`, `own/ch
   - The Agnuxo1 chemistry compiler README returned 404 (self-reported score 26.94).
   - mockturtle's MC optimisation works under full-space equivalence and cannot use the loaders' 1,219-point care set. Not run.
 - Nothing built, verified, staged or submitted.
+
+## v40 — don't-care AND minimisation of the chemistry loaders: gate passes, 0 ANDs removed (2026-12-24)
+Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.{py,sh}`, `own/chem/v40_xag_io.py`, `own/chem/v40_mffc.py`, `own/chem/v40_mt/`; outputs in `~/qcc/runs/v40` and `~/qcc/build/own_v40`.
+- **Gate 1, PASS** (quoted, verify.py:193–197, circuits.py:498, 522–551). The verifier simulates every address 0 … 76 + R·B − 1 (= 1,219, fixed by our own `W` shape), with the incoming words set to our own previous batch. The salt only seeds the HMR outcomes, so the care set is the same under every salt. The reverse traversal runs the same circuit k on batch k and requires batch k−1.
+- **Gate 2** (measured): 2,438 care patterns per loader (1,219 forward + 1,219 reverse, no delta = 0 rows). All 15 decoded XAGs are correct on both. **0 of 3,217 ANDs** lie in the GF(2) span of earlier signals on the care set.
+- **mockturtle** a113aa44 (MIT; built and run in the sandbox). The passes were constant-fanin, SDC don't-cares, minmc resub withDC, minmc cut rewriting with DC, and sim-resub with external don't cares on the care set. Result: **3,217 → 3,217** through s1–s4; the size-driven s5 gives 3,237 (+20). All networks are still correct on the care set (measured). Loaders 5 and 11 were run first: 0.
+- **One-AND resub ceiling 0** (measured): every maximal AND-only MFFC has size 1. The feature ANDs each feed 25–88 later ANDs, and the output ANDs feed only outputs. A saving needs a new global search, not a rewrite.
+- Steps 5–7 were not run (nothing improved). GM +0.000. Nothing built into a .kmb, staged or submitted.
