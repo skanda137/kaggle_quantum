@@ -555,3 +555,6 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
   - 24 CCX + 1 CCZ at op 157,902,316.. fire at w18 and w20 (w20 = 4.1 shots/draw, must stay);
   - two 3-step triples (ops 154,302,932.., 157,525,170..): one gate each fires only at w18.
 - Removable for w<=19 only: the 24 + 2 idle gates plus whatever part of their always-firing flag logic is exclusive to them (Jake prices a pole group at ~550). Break-even: w19 = 1.11 failed shots/draw = ~1,600 Toffolis; w18 = 0.28 = ~400. The exclusive w18 gates are 2. Net negative on every cut; no file built, nothing to submit.
+
+## v43 (2026-12-24): invsqrt measure-and-fix-up check on 064a11bf — nothing left
+- kmx dump `~/qcc/runs/v43/inv.kmx` (33,470 lines). Toffoli-class ops by condition depth: 0: 1,313 (+20 inline-if), 1: 160, 2: 30, 3: 16, 4: 15, 5: 7. HMR at depth 0: 1,028, so almost every AND is already cleaned by measurement; v41's exhaustive scan found 0 Toffoli cleanups (target holding the AND before the gate). No reverse-chain cleanups are left to convert; the conditional cleanups (depth >= 1) are already at rate ~0.5 per level.
