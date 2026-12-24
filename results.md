@@ -522,3 +522,7 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
 - **mockturtle** a113aa44 (MIT; built and run in the sandbox). The passes were constant-fanin, SDC don't-cares, minmc resub withDC, minmc cut rewriting with DC, and sim-resub with external don't cares on the care set. Result: **3,217 → 3,217** through s1–s4; the size-driven s5 gives 3,237 (+20). All networks are still correct on the care set (measured). Loaders 5 and 11 were run first: 0.
 - **One-AND resub ceiling 0** (measured): every maximal AND-only MFFC has size 1. The feature ANDs each feed 25–88 later ANDs, and the output ANDs feed only outputs. A saving needs a new global search, not a rewrite.
 - Steps 5–7 were not run (nothing improved). GM +0.000. Nothing built into a .kmb, staged or submitted.
+- **v40b (after "try it even at 2%")** (details in `own/checks/checks_v40.md` §v40b):
+  - Chemistry 2→1 merges: 0 candidates (every output AND has a distinct usage column). 3→2 merges: loader 9, 34 triples, 0 merges; 0 of 60 random pair sums are single ANDs. The output stage is locally optimal with the public features, and a gain needs a new compiler (Jake's best was 221 vs 199).
+  - Chemistry λ: saturated (E_gap floor).
+  - DQI: the symbolic scan of all 174M ops finds 0 trivially redundant CCX/CCZ in both files. The sampled scan (8,192 probe shots from the official sampler) leaves ≤ 85 candidates, mostly rare events: at most +0.003 GM. Closed.

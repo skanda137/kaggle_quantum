@@ -105,3 +105,29 @@ Not run: no loader improved, so there is nothing to re-emit or verify. The loade
 ## GM
 
 Measured gain 0 Toffolis per pass, i.e. +0.000 GM. Nothing was built into a .kmb, staged in `kaggle_submit` or submitted.
+
+## v40b — after "try it even at 2%": three more routes, all ≈ 0 (2026-12-24)
+
+**1. Chemistry loaders, global merge moves with the public feature ANDs fixed** (script `own/chem/v40_merge.{py,sh}`, log `~/qcc/runs/v40/merge.log`).
+With the features fixed, k output ANDs can be replaced by k−1 only if their usage columns (the output bits they feed, as 35-bit vectors) are linearly dependent [derived]. Then the needed pair or subset sums must each be a single AND modulo everything else; for a fixed operand u this is an exact GF(2) solve.
+- **2 → 1:** in all 15 loaders every output AND has a distinct usage column (95–123 distinct per loader), so there are 0 candidates [measured].
+- **3 → 2:** dependent triples (U₁ ⊕ U₂ = U₃) number 0 in loaders 0, 1, 5, 7 and 11, and 27–42 in each other loader. Loader 9 had 34 triples, 61,676 candidate operands and 0 merges [measured].
+- **Building block:** 0 of 60 random output pairs of loader 9 have a pair sum that is a single AND mod S, with a pool of 891 candidate operands [measured]. Larger k → k−1 moves need the same building block, so the output stage is locally optimal with these features. Lower chemistry cost now needs new features, i.e. a new compiler. Jake's lane already built one: best 221 against the public 199 (results.md line 443).
+
+**2. Chemistry λ.** Closed: E_gap is at its floor, so λ_eff is saturated, and the (w, W) refit is at a local optimum (results.md lines 32 and 461). Loader workspace (≤ 82) is below the 287 temporary qubits of the formula (`verify.py:472–519`), so loader qubits are free and not a lever.
+
+**3. DQI static and sampled Toffoli redundancy** (own code `own/dqi/v40_dqi_scan.cpp`, `v40_dqi_sim.cpp`, `v40_dqi_inputs.py`; logs `~/qcc/runs/v40/dqi_scan_*.txt`, `dqi_sim_*`).
+- **Opcode census** of 8cc4841a [measured]: CCX 311,064, CCZ 6,473, CX 50.3M, CX-if 1.0M, HMR 90,560. There are no H and no Z_POW, so every value is an exact XOR-AND function of the inputs.
+- **Symbolic scan** (Zobrist-hashed GF(2) forms with memoised AND atoms, all 174M ops, 69 s):
+  - On both 8cc4841a and a245d193, 0 CCX/CCZ have a constant control, equal or complementary controls, or a target that exactly holds the AND before the gate (an uncompute that HMR could do for free) [measured].
+  - Ancillas end at 0 symbolically. The syndrome restore is a functional identity (decode, then re-encode) that syntax cannot see, so this test is sound but incomplete.
+- **Sampled test:** a bit-parallel value simulator (own code) ran on inputs from the official `sample_shots` (probe seed 40401, not a scoring salt); every shot passed the value self-check.
+
+  | shots | control never 1 | control never 0 | controls never differ | CCX target never 1 after |
+  |---|---|---|---|---|
+  | 1,024 | 172 | 3 | 2 | 27 |
+  | 8,192 | 64 | 0 | 0 | 21 |
+
+  The candidates shrink as shots grow, so they are mostly rare events. Even all 85 at 8,192 shots = 85 Toffolis = +0.003 GM, against the 1,570 needed. **Closed.**
+
+**Net: no route found; GM +0.000.** Nothing built, staged or submitted.
