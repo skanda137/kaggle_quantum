@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(v40_mt LANGUAGES CXX)
+set(MOCKTURTLE_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(CMAKE_BUILD_TYPE Release)
+add_subdirectory(${MT_SRC} mt)
+add_executable(v40_mt v40_mt.cpp)
+target_link_libraries(v40_mt mockturtle)
