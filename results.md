@@ -539,3 +539,9 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
   - GM 33.94663 / 33.89483 / 33.85098 at 0 / 1 / 2 failed shots (+0.0030 over be07f825); pooled failure rate 10/15 draws.
   - Product-sharing scan on f49a1192: 0 movable.
   - Copied to `C:\Users\HP\kaggle_finals\submission_33946.zip` (sha re-checked). Not submitted by the agent.
+
+## v42 (2026-12-24): failure-budget lead on DQI f49a1192 — closed, no build
+- `own/dqi/v42_tof_profile.py` (read-only, sha-checked): 317,453 static Toffolis in ops 112.4M–164.6M, mirrored forward/reverse; error-position search = one block of 45,045 = 4,095 x 11; before it ~24 steps growing by +42 Toffolis each (degree growth). Logs `~/qcc/runs/v42/prof_*.txt`.
+- Weight law (verifier formula): P(w<=17) 0.079 shots/draw (already failed by design), w=18 0.28, w=19 1.11, w<=20 5.6. R(k): 1.19126, 1.19673, 1.20139, 1.20558, 1.20946, 1.21311 for k=0..5; one failed shot = ~1,450 Toffolis.
+- Dropping w=18..19 handling must save ~2,000 Toffolis/shot; Jake's lane-dqi2 "Direction 3" prices that pole logic at ~550 (and approximate zero tests, zero-divisor guards, carried flags all negative). Closed.
+- Web search of the public Code tab: nothing above 33.94667 found.
