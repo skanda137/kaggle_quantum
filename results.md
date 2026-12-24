@@ -532,3 +532,10 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
 - **DQI whole-file product sharing** (`own/dqi/v41_dqi_share.{cpp,sh}`, on 8cc4841a; measured): 267,498 unconditioned CCX, 3,863 repeat products (same exact XOR-AND form as an earlier CCX). The backward pull-back move succeeds on **84**, exactly the public 84. The others are blocked: HMR on the pulled-back set 2,484, CZ 854, Toffoli control 441 (no walk limit). 0 CCX products already sit in one wire or in the XOR of two wires. Exact sharing is exhausted by the public notebook.
 - **invsqrt 064a11bf, exhaustive** (`own/invsqrt/v41_inv_scan.{cpp,sh}`; every x in 1..3,133,452 × 16 HMR seeds; measured): the mean Toffoli-like count of 1,388.655 matches the verifier, and 0 value failures. Never fires 0, control never 0: 0, AND equals a wire or its complement 0, CCX uncompute (target always 0 after) 0.
 - GM +0.000. Nothing built, staged or submitted.
+- **v41 brief: public 33.94667 set ADOPTED** (details in `own/checks/checks_v41.md`). Zip aeb4a965… (92,921,107 B) = be07f825 with dqi **f49a1192** and 15 rewritten loaders; invsqrt 064a11bf and npz 0fd9ad9c unchanged (measured).
+  - Official verifiers on all three saved files, 5 fixed salts: all PASS. Chemistry identical to be07f825 (243,995,920.296, 3,217/pass); invsqrt identical.
+  - dqi: Q 900, mean T 315,578.9 (−84.5 vs 8cc4841a); failures 0/1/0/1/1, phase 0 (measured).
+  - Replay: 12 of the 35 known inputs fail, the same 12 as 8cc4841a and a245d193. Its 3 new draw failures (d1 b141 s204 w32, d3 b157 s26 w31, d4 b303 s57 w23) also fail on 8cc4841a and a245d193, so there are no new failing inputs (measured).
+  - GM 33.94663 / 33.89483 / 33.85098 at 0 / 1 / 2 failed shots (+0.0030 over be07f825); pooled failure rate 10/15 draws.
+  - Product-sharing scan on f49a1192: 0 movable.
+  - Copied to `C:\Users\HP\kaggle_finals\submission_33946.zip` (sha re-checked). Not submitted by the agent.
