@@ -494,3 +494,23 @@ Tables and quotes are in `own/checks/checks_v38.md`; scripts `own/checks/v38_inv
 - **Sweep, 33 rotations × m = 1..7: 0 of 231 feasible** (measured). All 33 angles lie in (−π/8, 0], so the nearest π/4 multiple is always 0, which is v37's drop (best 1.104). The closest cases are 25:7 at 9.28e8× the limit, then 6:7 at 1.39e9, 8:7 at 1.62e9, 17:7 at 1.74e9 and 26:7 at 1.80e9.
 - Pairs, the build and the verifier were not run (nothing passed). **The rotation route is closed.**
 - Nothing staged in `kaggle_submit`; nothing submitted.
+
+## v39 — own gains on the 33.94 set: leads 1–6, none pays (2026-12-24)
+Tables are in `own/checks/checks_v39.md`; scripts `own/checks/v39_*.py`, `own/chem/v39_rank_drop.py`, `own/invsqrt/v39_inv_rank.py`; outputs in `~/qcc/runs/v39`.
+- **Step 0:** `C:\Users\HP\kaggle_finals\submission.zip` = be07f825… and `hybrid_d7b414bf.zip` = d7b414bf…, both sha OK (measured). `Downloads\submission.zip` was not touched.
+- **Lead 1, chemistry:**
+  - The new set's −3 Toffolis per pass are loaders 0, 1 and 7, each −1. They are complete re-runs of the public search compiler, sharing 7, 2 and 0 AND tables with the old graphs. The other 12 loaders have identical AND sets with re-emitted CX/SWAP wiring (measured; a symbolic XAG decoder checked on all 1,219 addresses).
+  - Hard loaders 5 and 11 were not re-run. That needs the compiler; ceiling +0.0035.
+  - Features are not shared across loaders, so J = 6 sharing is not free.
+- **Lead 1, dqi:** 8cc4841a is a whole-file re-emission (ops −18%, conditions −16M, static 3-qubit ops +720, no resync after op 49,152). Its −34 mean Toffolis are not localizable (measured).
+- **Lead 2:** select-swap QROM for 1,219 × 35 costs 398 Toffolis (official QR), and the loaders cost 199–243. Every loader is far below it, so none can be rebuilt with a gap ≥ 5. The random-table counting estimate is ≈148, but no constructive route exists.
+- **Lead 3, R = 8 go/no-go:** a rank drop without refit gives error_2 1,084–4,305 mHa (54–215×) and error_1 ≥ 6,946 mHa (measured, official functions; control 19.999999 / 19.999999). NO-GO. The heuristic saving would be −398 Toffolis and −1 qubit.
+- **Lead 4, invsqrt 35 qubits on 064a11bf:**
+  - All 36 qubits are live at 177 of 1,092 checkpoints, in 108 stretches.
+  - 165 checkpoints have affine rank 37 over 66,560 shots, i.e. 36 independent bits, in 105 stretches (measured). So CX-only folding cannot free a qubit, and each stretch needs a Toffoli recompute against a ~45 Teq total budget. Closed.
+- **Lead 5:** not run. Prior evidence: the failures are input-determined and after the EEA, with no separating feature. The root cause needs a 174M-op trace with no reference; expected gain +0.036, clean-draw gain 0.
+- **Lead 6:**
+  - arXiv 2610.23832 (CC BY 4.0) has only the reference constructions.
+  - The Agnuxo1 chemistry compiler README returned 404 (self-reported score 26.94).
+  - mockturtle's MC optimisation works under full-space equivalence and cannot use the loaders' 1,219-point care set. Not run.
+- Nothing built, verified, staged or submitted.
