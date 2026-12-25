@@ -603,16 +603,16 @@ Mode per brief: negatives logged here and committed, no report until a verified 
 - Cost: `own/chem/v45_shape_cost.py` (the verifier's own heuristic_costs; loaders scaled from 3,217 a pass by A = 76 + 9B and by brot/7; lambda_eff held at 46.8620926; both optimistic). Full grid B 119-135 x C 44-46 x brot 6-8 in `~/qcc/runs/v45/shape_cost.txt`.
 - Error: `own/chem/v45_shape_refit.py` + `.sh` (our L-BFGS on w at the current words; B < 127 drops the least damaging vectors per rho, nested; C = 46 adds one copy; brot 6 = nearest 6-bit word), 1,500 iterations each, checkpointed; logs `~/qcc/runs/v45/refit_*.log`. lambda_eff is not reported for these: it is defined only for a fit with error_2 <= 20 mHa, and none has one.
 
-| B | C | brot | T | Q | exact chem cost (lambda equal) | dGM, optimistic | least error_2 (mHa) | verdict |
+| B | C | brot | T | Q | chem cost lambda_eff x T x Q (T as listed, lambda equal) | dGM, optimistic | least error_2 (mHa) | verdict |
 |---|---|---|---|---|---|---|---|---|
 | 127 | 45 | 7 | 12,856 | 405 | 243,995,920 | 0 | 20.000 (public fit) | base |
-| 127 | 44 | 7 | 12,775 | 405 | 242,458,528 | +0.072 | 20.58 (v44 lead A) | fails error |
-| 126 | 45 | 7 | 12,806 | 405 | 243,053,000 | +0.044 | 33.19 | fails error, under +0.053 |
-| 125 | 45 | 7 | 12,757 | 405 | 242,112,000 | +0.088 | 42.86 | fails error |
+| 127 | 44 | 7 | 12,775 | 405 | 242,458,609 | +0.072 | 20.58 (v44 lead A) | fails error |
+| 126 | 45 | 7 | 12,806 | 405 | 243,046,963 | +0.044 | 33.19 | fails error, under +0.053 |
+| 125 | 45 | 7 | 12,757 | 405 | 242,116,985 | +0.088 | 42.86 | fails error |
 | 119-124 | 45 | 7 | 12,460-12,707 | 405 | | +0.13 to +0.36 | > 42.86 (fewer vectors than B 125) | fails error, not run |
 | 125 | 46 | 7 | 12,835 | 405 | | +0.019 | | under +0.053, not run |
-| 124 | 46 | 7 | 12,785 | 405 | 242,650,000 | +0.062 | 54.10 | fails error |
-| 123 | 46 | 7 | 12,736 | 405 | 241,720,000 | +0.106 | 68.50 | fails error |
+| 124 | 46 | 7 | 12,785 | 405 | 242,648,401 | +0.062 | 54.10 | fails error |
+| 123 | 46 | 7 | 12,736 | 405 | 241,718,423 | +0.106 | 68.50 | fails error |
 | 119-122 | 46 | 7 | 12,538-12,686 | 405 | | +0.15 to +0.28 | > 68.50 | fails error, not run |
 | 126-127 | 46 | 7 | 12,884-12,934 | 405 | | -0.025, -0.068 | | cost-negative |
 | 128-135 | 44-46 | 7 | 13,229-13,769 | 407-423 | | -0.38 to -1.25 | | cost-negative (QROAM step at B+1 = 129, b2 19 from B 129) |
