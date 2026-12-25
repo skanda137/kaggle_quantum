@@ -598,3 +598,27 @@ Mode per brief: negatives logged here and committed, no report until a verified 
 
 ### Not started: a 41-AND GF(2^12) multiplier (one AND off the 42-AND K product = about -3,000 to -3,400 Toffolis, +0.11 GM)
 - Prior search (third party, Jake docs/dqi/headroom.md 3.2 K, any-context's log): 608M flips then 1.85e12 GPU flips from the 42 found nothing; every tower route >= 42; quadratic (mixed-product) complexity equals bilinear on GF(8) (6) and GF(16) (9). Our CPU cannot add a meaningful amount to that search. Not run.
+
+## v45 = advisor brief "v43" (chemistry shape neighbours of (R,B,C,brot) = (9,127,45,7)), 2026-12-25: none fits, nothing built
+- Cost: `own/chem/v45_shape_cost.py` (the verifier's own heuristic_costs; loaders scaled from 3,217 a pass by A = 76 + 9B and by brot/7; lambda_eff held at 46.8620926; both optimistic). Full grid B 119-135 x C 44-46 x brot 6-8 in `~/qcc/runs/v45/shape_cost.txt`.
+- Error: `own/chem/v45_shape_refit.py` + `.sh` (our L-BFGS on w at the current words; B < 127 drops the least damaging vectors per rho, nested; C = 46 adds one copy; brot 6 = nearest 6-bit word), 1,500 iterations each, checkpointed; logs `~/qcc/runs/v45/refit_*.log`. lambda_eff is not reported for these: it is defined only for a fit with error_2 <= 20 mHa, and none has one.
+
+| B | C | brot | T | Q | exact chem cost (lambda equal) | dGM, optimistic | least error_2 (mHa) | verdict |
+|---|---|---|---|---|---|---|---|---|
+| 127 | 45 | 7 | 12,856 | 405 | 243,995,920 | 0 | 20.000 (public fit) | base |
+| 127 | 44 | 7 | 12,775 | 405 | 242,458,528 | +0.072 | 20.58 (v44 lead A) | fails error |
+| 126 | 45 | 7 | 12,806 | 405 | 243,053,000 | +0.044 | 33.19 | fails error, under +0.053 |
+| 125 | 45 | 7 | 12,757 | 405 | 242,112,000 | +0.088 | 42.86 | fails error |
+| 119-124 | 45 | 7 | 12,460-12,707 | 405 | | +0.13 to +0.36 | > 42.86 (fewer vectors than B 125) | fails error, not run |
+| 125 | 46 | 7 | 12,835 | 405 | | +0.019 | | under +0.053, not run |
+| 124 | 46 | 7 | 12,785 | 405 | 242,650,000 | +0.062 | 54.10 | fails error |
+| 123 | 46 | 7 | 12,736 | 405 | 241,720,000 | +0.106 | 68.50 | fails error |
+| 119-122 | 46 | 7 | 12,538-12,686 | 405 | | +0.15 to +0.28 | > 68.50 | fails error, not run |
+| 126-127 | 46 | 7 | 12,884-12,934 | 405 | | -0.025, -0.068 | | cost-negative |
+| 128-135 | 44-46 | 7 | 13,229-13,769 | 407-423 | | -0.38 to -1.25 | | cost-negative (QROAM step at B+1 = 129, b2 19 from B 129) |
+| 127 | 45 | 6 | 11,637 | 400 | | +1.29 | 477.1 | fails error (24x) |
+| 127 | 46 | 6 | 11,715 | 400 | | +1.21 | 476.9 | fails error (24x) |
+| other B | 44-46 | 6 | | 400-418 | | | | not run: nearest 6-bit rounding is 24x over; third-party annealed 6-bit rows plateau at 27.5-32 mHa (Jake lane-dfthcsos3.md "6-bit words: DRY") |
+| 119-135 | 44-46 | 8 | 12,248-15,042 | 428-700 | | -1.95 to -5.95 | | cost-negative (k2 = 5 at beta 8: 574 temporary qubits) |
+
+- No shape passes error_2 <= 20 mHa with predicted GM >= +0.053. Every cost-positive brot-7 shape drops vectors or copies, and one vector fewer per rho costs about 13 mHa; brot 6 is 24x over; brot 8 and B >= 128 lose on cost. Per the brief: no build, stop.
