@@ -558,3 +558,24 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
 
 ## v43 (2026-12-24): invsqrt measure-and-fix-up check on 064a11bf — nothing left
 - kmx dump `~/qcc/runs/v43/inv.kmx` (33,470 lines). Toffoli-class ops by condition depth: 0: 1,313 (+20 inline-if), 1: 160, 2: 30, 3: 16, 4: 15, 5: 7. HMR at depth 0: 1,028, so almost every AND is already cleaned by measurement; v41's exhaustive scan found 0 Toffoli cleanups (target holding the AND before the gate). No reverse-chain cleanups are left to convert; the conditional cleanups (depth >= 1) are already at rate ~0.5 per level.
+
+## v44 = advisor brief "v42" (own constructions), started 2026-12-24 (numbered v44 here: v42/v43 already used)
+Mode per brief: negatives logged here and committed, no report until a verified >= 34.00 set or 13 Jan.
+
+### Lead D (chemistry R = 8): DROPPED at pricing
+- Best case by formula: T x Q 0.9667 (+0.38 GM) only if lambda_eff rises < 3.4% with error_2 <= 20 mHa (handoff 12-23).
+- Error: R = 8 at B = 127 has 1,016 two-body vectors. Third-party measurement (Jake lane-dfthcsos2.md "DRY: brief 4 step 2": "at B 63 the vector count decides the error": 1,134 vectors 27.0-28.0 mHa, 1,512 16.8, control 17.2 at 1,143) puts 1,016 vectors far above 20 mHa; our v39 no-refit rank drop was 54-215x the limit.
+- Loaders: a fresh 7-bit table compiles at ~3,800 a pass with the best non-public engine (same note: "the port's real table re-gauged compiles at 3,800 a pass") against the public 3,217, i.e. +1,166 Toffolis (+9% of T) for both passes, more than the whole 3.4% margin.
+- Stopped: fails on error and on loaders independently.
+
+### Lead B (DQI qubits): DROPPED at pricing
+- Where the peak is (Jake lane-dqi4.md, measured on the 3fb3bafb line, same layout as f49a1192 per our v24): 4,025 of the 4,545 runs at 900 live qubits are the error-position scan: 840 bank + 50 carried values + the 10-qubit AND ladder. The inversion is not on the peak, so an in-place inversion (Bernstein-Yang divsteps, almost-inverse) frees no peak qubit.
+- Freeing one peak qubit: ladder narrowed by one = 0.5 Toffolis a position = 2,009-2,012 a qubit; any of the 50 carried values or their 116 droppable functionals >= 1,276 to remake (open cones); a whole carried word has no replay remake (> 101,577). Price >= 2,409 a qubit for k = 1..10 against the 702 a qubit is worth.
+- Paper bound for a blocked or half-GCD design: over 900 even with unlimited storage (lane-dqi4.md, "Verdict: DRY on paper"). Papers on in-place inversion: Bernstein & Yang 2019, "Fast constant-time gcd computation and modular inversion" https://eprint.iacr.org/2019/266 ; almost-inverse: Schroeppel, Orman, O'Malley, Spatscheck, CRYPTO 1995 "Fast key exchange with elliptic curve systems". Neither moves the scan's 900.
+- Stopped: the cheapest qubit is 3.4x its value.
+
+### Lead C (invsqrt at 35 qubits): DROPPED at pricing
+- Break-even on 064a11bf: 1/36 of 1,627.7 Teq = 45.2 Teq a shot; +0.053 from this lead alone needs <= ~37.6.
+- Own map (`own/invsqrt/v44_cover.py` on the v39 liveness of 064a11bf, 177 all-36-live checkpoints from line 1,865 to 30,922; v39 rank: 165 of 1,092 checkpoints hold 36 affinely independent bits, so no CX-only route): the long idle wires are the k (leading-zero-pair) flags q22, q23, q24, untouched over lines 647-5,429 and 5,432-12,133 (re-coded once at 5,429-5,432 by `CX q32 q22; CX q25 q22..q24; HMR q25`), then used by END's de-normalisation from 12,133. Same structure as the predecessor Jake's lanes mapped (k flags idle 872-9,110 and 11,689-34,699).
+- Third-party pricing of exactly these routes on the predecessor 19ac00a3612d (lane-invsqrt.md "35 qubits, re-checked", "The second fold of k, priced"): k is determined by nothing downstream (q28/q32/q33 differ on 12,177 / 573,636 / 180,417 pairs of x with the other 35 wires fixed); MAIN alone needs >= 18 + 3 + 3 + 3.34 + 18 = ~45 Toffolis a shot (lower bounds, field top bit a degree-8 function with >= 100 monomials, >= 3 ANDs per remake); the only precision-free fold of a k bit starts too late and needs two separations of a bit with no small support (43% of x undetermined with 14 wires). DRY over 38.
+- 064a11bf is a tighter redesign of the same family (1,388.7 vs 1,670.2 Toffolis a shot), so the lower bounds give a best case at or under break-even, i.e. under +0.02. A from-scratch generator would have to beat the public at 36 qubits first (1,388.7), which no one outside the public lineage has done. Stopped.
