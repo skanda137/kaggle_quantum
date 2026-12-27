@@ -566,3 +566,7 @@ Tables and quotes are in `own/checks/checks_v40.md`; scripts `own/chem/v40_care.
 - OpenSalt `chem_compiler` (notebook cells 13–20, sha 9698ab29 notebook; run only in the sandbox). J=5 control: public loaders 199–243 (3,217/pass); compiler's tensor construction 275–320 (4,330/pass, +35%), its "ours" 665–724; nothing improved.
 - J sweep (in-sandbox verifier on the compiler's files): J6 16,503/pass, cost 761.2M, GM 23.236; J7 13,970, 674.7M, 24.190; J8 12,700, 635.3M, 24.681; J9 11,430, 594.2M, 25.237; J10 all loaders fail to compile. The tensor construction exceeds the official 128-qubit loader cap (verify.py:134) at every J ≥ 6; the fallback costs ~1,270 per loader. No J reaches break-even; step 2d not triggered. Nothing staged. GM +0.000.
 - Git: the user's commit b2b79d4 (not pushed) adds qcc.zip (2.85 GB) and competition data to git; left as is, must not be pushed.
+
+## v44 step 3 (2026-12-27): chem_codesign search progress (v44 sandbox, CPU, cap 24 h)
+- Hibernate on AC set to never (powercfg) at the user's request; first launch lost to a WSL restart (no checkpoint), relaunched 12:03 detached.
+- 2026-12-27 12:10: codesign running, elapsed 0h06m; classes screened: none finished yet; refits 0, verifies 0
