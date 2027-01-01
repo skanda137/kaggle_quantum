@@ -3,3 +3,5 @@
 data/
 *.kmb
 *.npz
+qcc/
+__pycache__/

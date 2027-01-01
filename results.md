@@ -622,3 +622,15 @@ Mode per brief: negatives logged here and committed, no report until a verified 
 | 119-135 | 44-46 | 8 | 12,248-15,042 | 428-700 | | -1.95 to -5.95 | | cost-negative (k2 = 5 at beta 8: 574 temporary qubits) |
 
 - No shape passes error_2 <= 20 mHa with predicted GM >= +0.053. Every cost-positive brot-7 shape drops vectors or copies, and one vector fewer per rho costs about 13 mHa; brot 6 is 24x over; brot 8 and B >= 128 lose on cost. Per the brief: no build, stop.
+
+## v44-laptop (2026-12-27): preflight on the laptop, 721ada19 members, chemistry J sweep with the OpenSalt compiler — closed, no build
+- Details: `own/checks/checks_v44.md`. Machine C:\Users\Skanda, WSL `Ubuntu`, uv CPython 3.13.18 venv `~/qcc/.venv`; kickmix 0.1 imports. Pins match: kickmix.so c66b3216, dqi verifier f14274bc, invsqrt verifier ddef520d, chem verify.py 0775be7a. Unpinned chem helpers confirmed functionally: sample submission chem cost 3,355,599,588.3155365 vs reference …3155375 (2 ulp).
+- Sandbox: November `run_isolated.sh` (3b7149c8) leaves /var/tmp, /dev/shm, /run (WSL interop) writable or reachable; replaced by `own/sandbox/run_isolated_v44.sh` (bwrap, 8bf45ea3), tested: no network, read-only /, /mnt and /run hidden, Windows exe fails inside.
+- `Downloads\submission.zip` 721ada19…: invsqrt 064a11bf (same), dqi **f05f4d57** (new), npz c51abff3, 15 loaders (9 equal to the 33.62344 set's). DQI adoption checks skipped (failing-input list and 8cc4841a are on the HP machine). Official chem verifier on the saved files, salt '': PASS, 243,995,920.0541506, 3,217/pass, Q 405, λ_eff 46.86209255.
+- OpenSalt `chem_compiler` (notebook cells 13–20, sha 9698ab29 notebook; run only in the sandbox). J=5 control: public loaders 199–243 (3,217/pass); compiler's tensor construction 275–320 (4,330/pass, +35%), its "ours" 665–724; nothing improved.
+- J sweep (in-sandbox verifier on the compiler's files): J6 16,503/pass, cost 761.2M, GM 23.236; J7 13,970, 674.7M, 24.190; J8 12,700, 635.3M, 24.681; J9 11,430, 594.2M, 25.237; J10 all loaders fail to compile. The tensor construction exceeds the official 128-qubit loader cap (verify.py:134) at every J ≥ 6; the fallback costs ~1,270 per loader. No J reaches break-even; step 2d not triggered. Nothing staged. GM +0.000.
+- Git: the user's commit b2b79d4 (not pushed) adds qcc.zip (2.85 GB) and competition data to git; left as is, must not be pushed.
+
+## v44 step 3 (2026-12-27): chem_codesign search progress (v44 sandbox, CPU, cap 24 h)
+- Hibernate on AC set to never (powercfg) at the user's request; first launch lost to a WSL restart (no checkpoint), relaunched 12:03 detached.
+- 2026-12-27 12:10: codesign running, elapsed 0h06m; classes screened: none finished yet; refits 0, verifies 0
