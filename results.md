@@ -634,3 +634,10 @@ Mode per brief: negatives logged here and committed, no report until a verified 
 ## v44 step 3 (2026-12-27): chem_codesign search progress (v44 sandbox, CPU, cap 24 h)
 - Hibernate on AC set to never (powercfg) at the user's request; first launch lost to a WSL restart (no checkpoint), relaunched 12:03 detached.
 - 2026-12-27 12:10: codesign running, elapsed 0h06m; classes screened: none finished yet; refits 0, verifies 0
+
+## v46 (2027-01-01): three new public zips; finals pair zip 1 + H staged (checks, no build of our own)
+- Details: `own/checks/checks_v46.md`. V22's zip 7351d523 never reached HP. Zips 1–3 (6c2471a7, cc34fff4, e94688ff) share dqi 0ace79af and invsqrt c821176a; only their chemistry loaders differ, and Toffolis per loader are identical in all three (3,188 per pass, chem 242,895,129.74; ours 3,217). The per-loader mix gains 0. invsqrt c821176a: 0 measurement-uncompute candidates, same E/V/tol/angles as 064a11bf, closed.
+- Zip 1 official, 5 salts: chem PASS ×5; invsqrt PASS ×5 full shots (58,449.106); dqi PASS ×5, mean T 315,381.7, failures 0/0/1/0/0 (d2 b198 s79), phase 0. 38 known inputs: 5 fail (3fb3bafb ×2, de246c6a ×3); passes f49a1192's, 8cc4841a's and a245d193's.
+- H = zip 1 chem/inv + dqi f49a1192, sha 652b250d…: all 15 official outputs PASS and are identical to the same-bytes runs; dqi failures 0/1/0/1/1. f49a1192 passes 0ace79af's failure.
+- GM at 0 / 1 / 2 failed shots: zip 1 34.03367 / 33.98172 / 33.93776; H 34.02657 / 33.97464 / 33.93069.
+- Staged in C:\Users\HP\kaggle_finals: final_z1.zip 6c2471a7… (104,600,110 B), final_h.zip 652b250d… (93,122,477 B); kaggle_submit empty. 34.1 not reached; no own construction beats these.
